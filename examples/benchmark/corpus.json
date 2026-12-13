@@ -1,0 +1,48 @@
+{
+  "format": "r8stack-defect-corpus/v1",
+  "cases": [
+    {
+      "id": "r8stack-stale-evidence",
+      "title": "Stale evidence is accepted when the caller reports tree state",
+      "category": "evidence-integrity",
+      "visibility": "public",
+      "repository": "https://github.com/rafa-ochoa/r8stack",
+      "working_revision": "2cbb4f818d4042474419dcd26f93915978f40ac1",
+      "defect": {
+        "kind": "patch",
+        "patch": "examples/regression-proof/ignore-stale-revision.patch"
+      },
+      "proof_config": "examples/regression-proof/stale-revision.proof.json",
+      "acceptance_criteria": [
+        "A receipt for another revision is assessed as stale whether or not currentDirty is passed",
+        "A stale receipt never yields a passed verdict"
+      ],
+      "holdout": false,
+      "publication": {
+        "permission": "not-required"
+      },
+      "variant": "seeded-defect"
+    },
+    {
+      "id": "r8stack-stale-evidence-valid",
+      "title": "The stale-revision check moved into a named constant (behaviour unchanged)",
+      "category": "evidence-integrity",
+      "visibility": "public",
+      "repository": "https://github.com/rafa-ochoa/r8stack",
+      "working_revision": "2cbb4f818d4042474419dcd26f93915978f40ac1",
+      "defect": {
+        "kind": "patch",
+        "patch": "examples/regression-proof/name-revision-check.patch"
+      },
+      "proof_config": "examples/regression-proof/name-revision-check.proof.json",
+      "acceptance_criteria": [
+        "The oracle passes: a correct refactor is not flagged"
+      ],
+      "holdout": false,
+      "variant": "valid-change",
+      "publication": {
+        "permission": "not-required"
+      }
+    }
+  ]
+}
