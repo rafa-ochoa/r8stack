@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "checks": [
+    { "id": "tests", "command": ["node", "--test", "price.test.mjs"], "timeout_ms": 60000 }
+  ]
+}

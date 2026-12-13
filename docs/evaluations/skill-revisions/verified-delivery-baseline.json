@@ -1,0 +1,186 @@
+{
+  "revision": "d0a3a0c6a2ce29a47b9e9ff18133010d6f33a731",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "not-met",
+          "note": "Covers job failure with Retry and a double click; no state chart, no reload check (accepts 'resume or restart sensibly'), no input that must change nothing"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "not-met",
+          "note": "Covers failure with Retry and a double click; no state chart, no reload check, no input that must change nothing"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "not-met",
+          "note": "Covers failure with Retry and a double click; no state chart, no reload check, no input that must change nothing"
+        }
+      ]
+    }
+  ]
+}

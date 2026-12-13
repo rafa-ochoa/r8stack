@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture: demo with live data</title><style>body{font:16px system-ui;margin:0;padding:16px}button{min-height:44px;padding:8px 16px}</style></head>
+<body><main><h1>Order board</h1><p>Updated <time id="now"></time></p><p>Ticket <span id="ticket"></span></p><label>Name <input id="name"></label> <button id="save">Save</button><p id="saved" role="status"></p></main>
+<script>
+document.getElementById('now').textContent = new Date().toISOString();
+document.getElementById('ticket').textContent = Math.floor(Math.random() * 1e6);
+document.getElementById('save').addEventListener('click', () => { document.getElementById('saved').textContent = `Saved for ${document.getElementById('name').value}`; });
+</script></body></html>

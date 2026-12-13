@@ -1,0 +1,11 @@
+diff --git a/test/prices.test.mjs b/test/prices.test.mjs
+--- a/test/prices.test.mjs
++++ b/test/prices.test.mjs
+@@ -5,7 +5,3 @@
+ test('orderTotal multiplies price by quantity', () => {
+   assert.equal(orderTotal({ lines: [{ price: 2, quantity: 3 }] }), 6);
+ });
+-
+-test('orderTotal of an empty order is zero', () => {
+-  assert.equal(orderTotal({ lines: [] }), 0);
+-});

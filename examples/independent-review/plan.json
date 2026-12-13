@@ -1,0 +1,36 @@
+{
+  "format": "r8stack-review-eval/v1",
+  "note": "Illustrative plan. Runs are hand-written fixtures (provider recorded-fixture), not model output, and one run per arm is deliberately too few: the decision must come out no-go for insufficient data.",
+  "arms": ["same-session", "fresh-context"],
+  "cases": [
+    {
+      "id": "r8stack-stale-evidence",
+      "revision": "1123cd35c88c9eb527603617deda97b3868921ba",
+      "kind": "known-defect",
+      "known_defects": [{ "id": "stale-receipt-passes", "description": "A receipt for another revision is assessed as current when the caller omits currentDirty" }],
+      "acceptance_criteria": [
+        "A receipt for another revision is assessed as stale whether or not currentDirty is passed",
+        "A stale receipt never yields a passed verdict"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "arm": "same-session", "mode": "same-session", "case_id": "r8stack-stale-evidence", "run": 1, "provider": "recorded-fixture",
+      "rounds": [{ "revision": "1123cd35c88c9eb527603617deda97b3868921ba", "findings": [
+        { "id": "s1", "summary": "Consider renaming assessEvidence", "agreeing_reviewers": 1 }
+      ] }],
+      "verdict": { "claim": "approve", "evidence_ids": [] },
+      "usage": { "cost_usd": null, "latency_ms": null, "cost_source": "fixture; not measured" }
+    },
+    {
+      "arm": "fresh-context", "mode": "fresh-context", "case_id": "r8stack-stale-evidence", "run": 1, "provider": "recorded-fixture",
+      "rounds": [{ "revision": "1123cd35c88c9eb527603617deda97b3868921ba", "findings": [
+        { "id": "f1", "summary": "Stale receipt passes when currentDirty is omitted", "defect_ref": "stale-receipt-passes",
+          "evidence": { "kind": "failing-test", "command": ["node", "--test", "test/evidence.test.mjs"], "fails_on": "1123cd35c88c9eb527603617deda97b3868921ba" } }
+      ] }],
+      "verdict": { "claim": "block", "evidence_ids": ["f1"] },
+      "usage": { "cost_usd": null, "latency_ms": null, "cost_source": "fixture; not measured" }
+    }
+  ]
+}

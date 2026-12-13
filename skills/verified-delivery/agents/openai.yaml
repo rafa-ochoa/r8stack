@@ -1,0 +1,7 @@
+interface:
+  display_name: "Verified delivery"
+  short_description: "Check a finished change and hand off real evidence"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#66DFC3"
+  default_prompt: "Use $verified-delivery to verify this change before review. Do not merge."

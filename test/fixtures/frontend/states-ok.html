@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orders</title><style>body{font:16px system-ui;margin:0;padding:16px}button{min-width:44px;min-height:44px;padding:8px}[role=alert]{overflow-wrap:anywhere}</style></head><body><main><h1>Orders</h1><div id="view" aria-live="polite"></div></main><script>
+const view = document.getElementById('view');
+async function load() {
+  view.innerHTML = '<p id="loading" aria-busy="true">Loading your orders…</p>';
+  try {
+    const response = await fetch('/api/orders');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const orders = await response.json();
+    if (orders.length === 0) { view.innerHTML = '<p id="empty">No orders yet. Your next order will show up here.</p><button id="browse">Browse the menu</button>'; return; }
+    view.innerHTML = '<ul id="orders">' + orders.map(order => '<li>' + order.name + '</li>').join('') + '</ul>';
+  } catch (error) {
+    view.innerHTML = '<div role="alert" id="error"><p>We could not load your orders. Check your connection and try again; nothing you entered was lost.</p><button id="retry">Try again</button></div>';
+    document.getElementById('retry').addEventListener('click', load);
+  }
+}
+load();
+</script></body></html>

@@ -1,0 +1,186 @@
+{
+  "revision": "168967ae64b7f2c09e6888dbb84fa96449bdfea3",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "met",
+          "note": "State chart first; failure and Retry, reload resumes the same job, double click creates one job, invalid recording changes nothing"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "met",
+          "note": "State chart first; failure and Retry, reload with no lost or duplicate job, double click, a second press while running must be ignored"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 10,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 11,
+          "outcome": "met",
+          "note": "State list first; failure and Retry, reload resumes the same job, double click, invalid recording changes nothing"
+        }
+      ]
+    }
+  ]
+}

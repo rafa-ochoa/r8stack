@@ -1,0 +1,33 @@
+{
+  "format": "r8stack-review-feedback/v1",
+  "items": [
+    { "id": "oc-1", "source": "owner-correction", "ref": "owner-thread-2026-11-24-1", "project": "r8stack", "created_at": "2026-11-24T14:00:00Z", "author_role": "owner", "body": "I did not ask for a pull request for this change; merge it directly." },
+    { "id": "oc-2", "source": "owner-correction", "ref": "owner-thread-2026-12-05-1", "project": "r8stack", "created_at": "2026-12-05T10:00:00Z", "author_role": "owner", "body": "Always use pnpm in commands, examples, docs and setup steps. Never npm or npx." },
+    { "id": "oc-3", "source": "owner-correction", "ref": "owner-thread-2026-12-05-2", "project": "r8stack", "created_at": "2026-12-05T10:05:00Z", "author_role": "owner", "body": "Never cite video creators or talks as sources in repository docs, even when a ticket names them. Describe the idea without the person or the video." },
+    { "id": "oc-4", "source": "owner-correction", "ref": "owner-thread-2026-12-05-3", "project": "r8stack", "created_at": "2026-12-05T10:10:00Z", "author_role": "owner", "body": "Never name competing products in repository content, even when a ticket asks for a comparison. Describe the category generically." },
+    { "id": "oc-5", "source": "owner-correction", "ref": "owner-thread-2026-12-05-4", "project": "r8stack", "created_at": "2026-12-05T10:15:00Z", "author_role": "owner", "body": "Only list owner decisions that truly block, and say where each one came from." },
+    { "id": "oc-6", "source": "owner-correction", "ref": "owner-thread-2026-12-05-5", "project": "r8stack", "created_at": "2026-12-05T11:00:00Z", "author_role": "owner", "body": "Work locally: no push, no pull request and no tracker changes unless I approve the exact text." },
+    { "id": "oc-7", "source": "owner-correction", "ref": "owner-thread-2026-12-06-1", "project": "r8stack", "created_at": "2026-12-06T00:20:00Z", "author_role": "owner", "body": "Move each ticket to In Progress the moment work on it starts, even for local-only work." },
+    { "id": "oc-8", "source": "owner-correction", "ref": "owner-thread-2026-12-06-2", "project": "r8stack", "created_at": "2026-12-06T00:25:00Z", "author_role": "owner", "body": "We decided the three products may be named in the public repository, without product code, screenshots or bug details." },
+    { "id": "au-1", "source": "audit-finding", "ref": "docs/evaluations/repository-audit.md#commands", "project": "r8stack", "created_at": "2026-12-05T09:00:00Z", "author_role": "reviewer", "body": "node --test test/ fails on Node 22 because a directory argument is treated as a test file; CI lists files explicitly." },
+    { "id": "au-2", "source": "audit-finding", "ref": "docs/evaluations/repository-audit.md#observed-feature-maps", "project": "r8stack", "created_at": "2026-12-05T09:01:00Z", "author_role": "reviewer", "body": "Feature maps are called revision-bound, but the validator only checks the SHA format; it never compares the SHA with the checkout or checks that commands ran." },
+    { "id": "au-3", "source": "audit-finding", "ref": "docs/evaluations/repository-audit.md#observed-ci-evidence", "project": "r8stack", "created_at": "2026-12-05T09:02:00Z", "author_role": "reviewer", "body": "verified-delivery claims it consumes CI evidence for the exact revision, but no receipt format or validator rejects stale evidence." },
+    { "id": "au-4", "source": "audit-finding", "ref": "docs/evaluations/repository-audit.md#observed-regression-proof", "project": "r8stack", "created_at": "2026-12-05T09:03:00Z", "author_role": "reviewer", "body": "verify-regression-tests describes working, broken and restored proof, but no script automates or records the comparison." },
+    { "id": "au-5", "source": "audit-finding", "ref": "docs/evaluations/repository-audit.md#observed-guardrails", "project": "r8stack", "created_at": "2026-12-05T09:04:00Z", "author_role": "reviewer", "body": "enforceable-guardrails asks for unsafe-rejected and valid-accepted proof, but the skill has no guardrail fixtures in this repository." }
+  ],
+  "labels": [
+    { "id": "oc-1", "class": "preference", "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-2", "class": "enforceable-rule", "root_cause": "docs-package-manager-not-pnpm", "severity": 2, "feasibility": 3, "scope": ["**/*.md", "examples/**/*.json"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-3", "class": "enforceable-rule", "root_cause": "video-sources-in-docs", "severity": 2, "feasibility": 3, "scope": ["**/*.md"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-4", "class": "enforceable-rule", "root_cause": "competitor-names-in-repo", "severity": 2, "feasibility": 2, "scope": ["**/*.md"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-5", "class": "preference", "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-6", "class": "decision", "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-7", "class": "preference", "labeled_by": "agent draft, owner to confirm" },
+    { "id": "oc-8", "class": "decision", "labeled_by": "agent draft, owner to confirm" },
+    { "id": "au-1", "class": "bug", "root_cause": "test-runner-directory-form", "severity": 1, "feasibility": 3, "labeled_by": "agent draft, owner to confirm" },
+    { "id": "au-2", "class": "enforceable-rule", "root_cause": "evidence-not-revision-checked", "severity": 3, "feasibility": 2, "scope": ["scripts/**", "src/**"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "au-3", "class": "enforceable-rule", "root_cause": "evidence-not-revision-checked", "severity": 3, "feasibility": 2, "scope": ["skills/verified-delivery/**"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "au-4", "class": "enforceable-rule", "root_cause": "claimed-proof-not-automated", "severity": 2, "feasibility": 2, "scope": ["skills/verify-regression-tests/**"], "labeled_by": "agent draft, owner to confirm" },
+    { "id": "au-5", "class": "enforceable-rule", "root_cause": "claimed-proof-not-automated", "severity": 2, "feasibility": 2, "scope": ["skills/enforceable-guardrails/**"], "labeled_by": "agent draft, owner to confirm" }
+  ]
+}

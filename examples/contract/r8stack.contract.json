@@ -1,0 +1,76 @@
+{
+  "format": "r8stack-contract/v1",
+  "version": 3,
+  "project": "example-reading-app",
+  "checks": ["lint", "tests", "export-e2e"],
+  "routes": [
+    { "path": "/settings", "source": "app/settings/page.tsx" },
+    { "path": "/notes", "source": "app/notes/page.tsx" }
+  ],
+  "journeys": [
+    { "id": "J-EXPORT", "name": "Export finished books", "routes": ["/settings"], "flow": "export-csv" },
+    { "id": "J-RECORD", "name": "Record a note", "routes": ["/notes"] }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-EXPORT-CSV",
+      "statement": "The CSV lists every finished book of the signed-in person and nothing else.",
+      "criticality": "critical",
+      "environments": [ { "id": "ci", "support": "supported" } ],
+      "acceptance": ["CAP-EXPORT-CSV.AC-1", "CAP-EXPORT-CSV.AC-2"],
+      "proofs": [ { "ref": "check:export-e2e" }, { "ref": "criterion:CAP-EXPORT-CSV.AC-2" } ],
+      "provenance": { "source": "requirements", "ref": "PER-0002" },
+      "freshness": { "max_age_days": 30, "invalidate_on": ["src/export/**", "src/settings/**"] },
+      "surface": "ui",
+      "async": true,
+      "experience": [
+        { "aspect": "primary-action", "expected": "One Export CSV button in the Export section.", "proof": "check:export-e2e" },
+        { "aspect": "feedback", "expected": "The button shows progress until the download starts.", "proof": "check:export-e2e" },
+        { "aspect": "async-states", "expected": "Loading, failed and empty-library states each have their own message.", "proof": "check:export-e2e" },
+        { "aspect": "recovery", "expected": "After a failure the button works again without a reload.", "proof": "check:export-e2e" },
+        { "aspect": "accessibility", "expected": "The button is reachable by keyboard and announces progress.", "proof": "check:export-e2e" },
+        { "aspect": "stable-layout", "expected": "Nothing moves when progress appears.", "proof": "check:export-e2e" }
+      ]
+    },
+    {
+      "id": "CAP-RECORD-BACKGROUND",
+      "statement": "Recording follows the approved behaviour when the phone locks.",
+      "criticality": "critical",
+      "environments": [
+        { "id": "ios-safari-home-screen", "support": "supported" },
+        { "id": "android-chrome-installed-pwa", "support": "supported" },
+        { "id": "desktop-firefox", "support": "unsupported", "reason": "Recording is offered on phones only." }
+      ],
+      "acceptance": ["CAP-RECORD-BACKGROUND.AC-1", "CAP-RECORD-BACKGROUND.AC-2"],
+      "architecture": "installed web app (PWA) with MediaRecorder",
+      "proofs": [ { "ref": "feasibility:CAP-RECORD-BACKGROUND" } ],
+      "provenance": { "source": "requirements", "ref": "PER-0001" },
+      "freshness": { "max_age_days": 14, "invalidate_on": ["src/recorder/**", "public/manifest.json"] },
+      "surface": "platform"
+    },
+    {
+      "id": "CAP-WAVEFORM",
+      "statement": "A live waveform shows that sound is being captured.",
+      "criticality": "optional",
+      "environments": [ { "id": "ci", "support": "supported" } ],
+      "acceptance": [],
+      "proofs": [ { "ref": "check:tests" } ],
+      "provenance": { "source": "requirements", "ref": "PER-0001" },
+      "freshness": { "max_age_days": 30, "invalidate_on": ["src/recorder/waveform/**"] }
+    }
+  ],
+  "risk": {
+    "review_config": "r8stack.review.json",
+    "critical_paths": ["src/export/**", "src/recorder/**"],
+    "lanes": {
+      "low": { "required_checks": ["lint", "tests"], "human_approval": false, "rollback_evidence": [] },
+      "medium": { "required_checks": ["lint", "tests"], "human_approval": false, "rollback_evidence": [] },
+      "high": { "required_checks": ["lint", "tests", "export-e2e"], "human_approval": true, "rollback_evidence": ["check:tests"] }
+    },
+    "category_lanes": { "auth": "high", "privacy": "high", "security": "high", "migrations": "high", "concurrency": "medium", "architecture": "medium", "unknown": "high" }
+  },
+  "compatibility": [
+    { "id": "export-consumer", "repository": "example/reading-importer", "proof": "check:tests", "recovery": "The importer pins the CSV header version; roll back the export and the importer keeps reading v1." }
+  ],
+  "exceptions": []
+}

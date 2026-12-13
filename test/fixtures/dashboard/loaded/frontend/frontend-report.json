@@ -1,0 +1,34 @@
+{
+  "format": "r8stack-frontend-report/v1",
+  "verdict": "passed",
+  "deterministic_findings": 0,
+  "heuristic_findings": 1,
+  "findings": [
+    {
+      "rule": "small-target",
+      "kind": "heuristic",
+      "page": "home",
+      "viewport": "mobile",
+      "message": "Target is 30 px tall",
+      "value": 30,
+      "selector": "a.more"
+    }
+  ],
+  "checks": [
+    {
+      "rule": "overflow",
+      "status": "ran"
+    },
+    {
+      "rule": "axe",
+      "status": "skipped",
+      "reason": "axe-core is not installed"
+    },
+    {
+      "rule": "layout-shift",
+      "status": "ran"
+    }
+  ],
+  "artifacts": [],
+  "created_at": "2026-12-01T10:06:00.000Z"
+}

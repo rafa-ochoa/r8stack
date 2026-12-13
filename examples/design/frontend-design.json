@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "mobile", "width": 390, "height": 844, "mobile": true }
+  ],
+  "pages": [
+    { "id": "design-ok", "url": "file:test/fixtures/frontend/design-ok.html" },
+    { "id": "design-generic", "url": "file:test/fixtures/frontend/design-generic.html" }
+  ],
+  "design": {
+    "tokens": {
+      "colors": ["#1b1b1f", "#fbfaf7", "#0b57d0", "#d7d4cc"],
+      "radii": [8],
+      "spacing": [8, 16, 24],
+      "font_sizes": [16, 24]
+    },
+    "exceptions": [
+      { "selector": ".badge-brand", "properties": ["background-color"], "reason": "Partner badge uses the partner's brand color by contract." }
+    ],
+    "composition": true
+  }
+}

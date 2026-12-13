@@ -1,0 +1,7 @@
+interface:
+  display_name: "Judgment-led delivery"
+  short_description: "Build a user-facing change that really works"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#BFA6FF"
+  default_prompt: "Use $judgment-led-delivery to build this feature with the existing UI patterns and check that it works for a real user."

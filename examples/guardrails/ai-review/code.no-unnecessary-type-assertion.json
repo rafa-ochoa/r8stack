@@ -1,0 +1,32 @@
+[
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-string-to-string.ts",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-same-type.ts",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-narrowing-from-unknown.ts",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-non-null-on-required.ts",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-as-const.ts",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-optional-member.ts",
+  "flagged": false,
+  "tokens": 2053
+ }
+]

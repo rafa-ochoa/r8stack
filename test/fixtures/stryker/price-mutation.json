@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0",
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": null
+  },
+  "projectRoot": ".",
+  "framework": {
+    "name": "StrykerJS",
+    "version": "10.1.1"
+  },
+  "testFiles": {
+    "": {
+      "tests": [
+        {
+          "id": "0",
+          "name": "All tests"
+        }
+      ]
+    }
+  },
+  "files": {
+    "price.mjs": {
+      "language": "javascript",
+      "mutants": [
+        {
+          "id": "0",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "duration": 146,
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 2,
+              "line": 3
+            },
+            "start": {
+              "column": 30,
+              "line": 1
+            }
+          }
+        },
+        {
+          "id": "2",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "sum - item.price * item.quantity",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "duration": 151,
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 2
+            },
+            "start": {
+              "column": 38,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "1",
+          "mutatorName": "ArrowFunction",
+          "replacement": "() => undefined",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "duration": 162,
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 2
+            },
+            "start": {
+              "column": 23,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "3",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "item.price / item.quantity",
+          "status": "Killed",
+          "testsCompleted": 1,
+          "duration": 160,
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 70,
+              "line": 2
+            },
+            "start": {
+              "column": 44,
+              "line": 2
+            }
+          }
+        },
+        {
+          "id": "4",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "duration": 122,
+          "location": {
+            "end": {
+              "column": 2,
+              "line": 6
+            },
+            "start": {
+              "column": 30,
+              "line": 4
+            }
+          }
+        },
+        {
+          "id": "5",
+          "mutatorName": "StringLiteral",
+          "replacement": "``",
+          "status": "Survived",
+          "testsCompleted": 1,
+          "duration": 119,
+          "location": {
+            "end": {
+              "column": 21,
+              "line": 5
+            },
+            "start": {
+              "column": 10,
+              "line": 5
+            }
+          }
+        }
+      ],
+      "source": "export function total(items) {\n  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}\nexport function label(value) {\n  return `$${value}`;\n}\n"
+    }
+  }
+}

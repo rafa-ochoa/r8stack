@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+<title id="title">What did the shortcut cost?</title><desc id="desc">Trim the log. Keep the failing line.</desc>
+<rect width="800" height="450" fill="#0D1117"/>
+<g transform="translate(35 10) scale(0.78125)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#79D9F3" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#79D9F3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="99" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#79D9F3" text-anchor="start">Efficient execution</text>
+<text x="764" y="48" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" fill="#B9C5D3" text-anchor="end">r8stack</text>
+<path d="M36 69H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="132" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="52" fill="#F1F3F7" text-anchor="start">What did the shortcut cost?</text>
+<path d="M50 166 H190 C340 166 338 215 490 215" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 175 H190 C340 175 338 217 490 217" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 184 H190 C340 184 338 219 490 219" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 193 H190 C340 193 338 221 490 221" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 202 H190 C340 202 338 223 490 223" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 211 H190 C340 211 338 225 490 225" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 220 H190 C340 220 338 227 490 227" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 229 H190 C340 229 338 229 490 229" fill="none" stroke="#79D9F3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 238 H190 C340 238 338 231 490 231" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 247 H190 C340 247 338 233 490 233" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 256 H190 C340 256 338 235 490 235" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 265 H190 C340 265 338 237 490 237" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 274 H190 C340 274 338 239 490 239" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 283 H190 C340 283 338 241 490 241" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 292 H190 C340 292 338 243 490 243" fill="none" stroke="#7297AA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488 229H540m-10-9 10 9-10 9" fill="none" stroke="#79D9F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="566" y="239" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="30" fill="#79D9F3" text-anchor="start">cart.ts:42</text>
+<text x="130" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Full log</text>
+<text x="400" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Filter</text>
+<text x="670" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Evidence</text>
+<path d="M36 366H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="414" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="29" fill="#F1F3F7" text-anchor="start">Trim the log. Keep the failing line.</text>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "trip-stops",
+  "url": "file:test/fixtures/fidelity/trip-faithful.html?state=loaded",
+  "viewport": { "width": 390, "height": 844, "mobile": true },
+  "clock": "2026-12-06T09:00:00Z",
+  "seed": 7,
+  "runs": 2,
+  "steps": [
+    { "caption": "The trip screen opens on today's stops." },
+    { "click": ".start", "caption": "One tap starts the trip; the button confirms it." }
+  ]
+}

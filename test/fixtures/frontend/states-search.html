@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search orders</title><style>body{font:16px system-ui;margin:0;padding:16px}input{min-height:44px;width:100%;box-sizing:border-box}</style></head><body><main><h1>Search orders</h1><form id="form"><label for="q">Order name</label><input id="q" type="search"></form><div id="view" aria-live="polite"></div></main><script>
+// Requests start on input, and Enter searches again even when the text has not
+// changed, so a failed search can be retried in place.
+const view = document.getElementById('view');
+const input = document.getElementById('q');
+async function search() {
+  if (input.value.trim().length < 2) return;
+  view.innerHTML = '<p aria-busy="true">Searching…</p>';
+  try {
+    const response = await fetch('/api/orders?q=' + encodeURIComponent(input.value));
+    if (!response.ok) throw new Error();
+    const orders = await response.json();
+    view.innerHTML = orders.length === 0 ? '<p id="empty">No orders match.</p>' : '<ul id="orders">' + orders.map(order => '<li>' + order.name + '</li>').join('') + '</ul>';
+  } catch { view.innerHTML = '<p role="alert">Search failed. Press Enter to try again.</p>'; }
+}
+let timer; input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+document.getElementById('form').addEventListener('submit', event => { event.preventDefault(); search(); });
+</script></body></html>

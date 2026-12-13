@@ -1,0 +1,539 @@
+{
+  "format": "r8stack-invariants/v1",
+  "rules": [
+    {
+      "id": "frontend.no-horizontal-overflow",
+      "version": 2,
+      "kind": "invariant",
+      "intent": "No page scrolls sideways at a supported viewport; wide content scrolls inside its own container.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.tsx",
+          "src/**/*.css"
+        ],
+        "surfaces": [
+          "web"
+        ]
+      },
+      "asserts": {
+        "subject": "page-horizontal-overflow",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "frontend-rule",
+        "ref": "horizontal-overflow"
+      },
+      "severity": "blocking",
+      "status": "enforced",
+      "provenance": [
+        {
+          "source": "skill-contract",
+          "ref": "docs/mobile-ux-standard.md",
+          "summary": "Mobile UX standard: content fits the viewport at 320 px and wider."
+        },
+        {
+          "source": "audit",
+          "ref": "docs/evaluations/frontend-quality.md",
+          "summary": "Deterministic overflow check with a failing fixture and a passing one."
+        }
+      ],
+      "owner": "Example Owner",
+      "approved": {
+        "by": "Example Owner",
+        "at": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "exceptions": [
+        {
+          "id": "wide-report-table",
+          "scope": {
+            "paths": [
+              "src/reports/legacy-table.tsx"
+            ]
+          },
+          "reason": "Example: a legacy report table is being replaced; the replacement scrolls inside its container.",
+          "approved_by": "Example Owner",
+          "approved_at": "2026-12-06",
+          "expires_at": "2027-02-01"
+        }
+      ],
+      "fixtures": {
+        "positive": [
+          "test/fixtures/frontend/valid.html"
+        ],
+        "negative": [
+          "test/fixtures/frontend/overflow.html",
+          "test/fixtures/frontend/narrow-overflow.html"
+        ]
+      },
+      "promotion": {
+        "max_false_positive_rate": 0,
+        "max_false_negative_rate": 0,
+        "min_fixtures": 3,
+        "rollback": "Set severity to advisory in this registry; the check keeps reporting without failing CI.",
+        "approved_by": "Example Owner",
+        "approved_at": "2026-12-06"
+      }
+    },
+    {
+      "id": "frontend.touch-target-min-size",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "Every interactive control on a touch viewport is at least 44 by 44 CSS pixels.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.tsx",
+          "src/**/*.css"
+        ],
+        "surfaces": [
+          "web-mobile"
+        ]
+      },
+      "asserts": {
+        "subject": "touch-target-size",
+        "expectation": "required"
+      },
+      "verifier": {
+        "kind": "frontend-rule",
+        "ref": "touch-target-size"
+      },
+      "severity": "advisory",
+      "status": "enforced",
+      "provenance": [
+        {
+          "source": "skill-contract",
+          "ref": "docs/mobile-ux-standard.md",
+          "summary": "Touch targets of at least 44 px."
+        }
+      ],
+      "owner": "Example Owner",
+      "approved": {
+        "by": "Example Owner",
+        "at": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "test/fixtures/frontend/valid.html"
+        ],
+        "negative": [
+          "test/fixtures/frontend/small-targets.html"
+        ]
+      }
+    },
+    {
+      "id": "frontend.visible-focus-indicator",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "A keyboard user can always see which control has focus.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.tsx",
+          "src/**/*.css"
+        ],
+        "surfaces": [
+          "web"
+        ]
+      },
+      "asserts": {
+        "subject": "focus-indicator",
+        "expectation": "required"
+      },
+      "verifier": {
+        "kind": "frontend-rule",
+        "ref": "focus-indicator"
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "skill-contract",
+          "ref": "docs/mobile-ux-standard.md",
+          "summary": "Visible focus for keyboard users."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "test/fixtures/frontend/valid.html"
+        ],
+        "negative": [
+          "test/fixtures/frontend/no-focus-style.html"
+        ]
+      }
+    },
+    {
+      "id": "frontend.respect-reduced-motion",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "With reduced motion requested, nothing animates or moves after load.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.tsx",
+          "src/**/*.css"
+        ],
+        "surfaces": [
+          "web"
+        ]
+      },
+      "asserts": {
+        "subject": "reduced-motion",
+        "expectation": "required"
+      },
+      "verifier": {
+        "kind": "manual-review",
+        "ref": "Reviewer checks animations with prefers-reduced-motion enabled."
+      },
+      "severity": "advisory",
+      "status": "candidate",
+      "provenance": [
+        {
+          "source": "audit",
+          "ref": "docs/evaluations/frontend-quality.md",
+          "summary": "Frontend pilot found a reduced-motion layout shift in one product."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [],
+        "negative": []
+      }
+    },
+    {
+      "id": "frontend.no-positive-tabindex",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "No element sets a positive tabindex; focus follows the document order.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.tsx",
+          "src/**/*.html"
+        ],
+        "surfaces": [
+          "web"
+        ]
+      },
+      "asserts": {
+        "subject": "positive-tabindex",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/no-positive-tabindex.mjs",
+          "{file}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-393",
+          "summary": "Demonstration candidate: a positive tabindex is a common accessibility finding in code review, checkable without a browser."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/no-positive-tabindex/clean-default-order.tsx",
+          "examples/guardrails/fixtures/no-positive-tabindex/clean-comment-mentions-rule.tsx",
+          "examples/guardrails/fixtures/no-positive-tabindex/clean-markup.html"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/no-positive-tabindex/violation-jsx-number.tsx",
+          "examples/guardrails/fixtures/no-positive-tabindex/violation-jsx-string.tsx",
+          "examples/guardrails/fixtures/no-positive-tabindex/violation-markup.html"
+        ]
+      }
+    },
+    {
+      "id": "code.no-explicit-any",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "No new explicit any: a value from outside is parsed into a named type, not cast to any.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.ts",
+          "bin/**/*.ts"
+        ],
+        "surfaces": [
+          "code"
+        ]
+      },
+      "asserts": {
+        "subject": "explicit-any",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/oxlint-rule.mjs",
+          "typescript/no-explicit-any",
+          "{file}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-397",
+          "summary": "Anti-slop candidate: unsafe any is a recurring review finding in generated code. Oxlint rule, syntactic, no type information needed."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-comment-mentions-any.ts",
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-string-literal.ts",
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-unknown-parsed.ts"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-cast.ts",
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-generic.ts",
+          "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-parameter.ts"
+        ]
+      }
+    },
+    {
+      "id": "code.ts-suppression-needs-reason",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "A TypeScript error is never silenced without a reason: no @ts-ignore or @ts-nocheck, and @ts-expect-error carries a description.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.ts",
+          "bin/**/*.ts"
+        ],
+        "surfaces": [
+          "code"
+        ]
+      },
+      "asserts": {
+        "subject": "unjustified-type-suppression",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/oxlint-rule.mjs",
+          "typescript/ban-ts-comment",
+          "{file}",
+          "{\"ts-expect-error\":\"allow-with-description\",\"ts-ignore\":true,\"ts-nocheck\":true}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-397",
+          "summary": "Anti-slop candidate: unjustified suppressions. Oxlint rule with @ts-expect-error allowed only with a description."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/oxlint/ts-suppression/clean-expect-error-with-reason.ts",
+          "examples/guardrails/fixtures/oxlint/ts-suppression/clean-no-directive.ts",
+          "examples/guardrails/fixtures/oxlint/ts-suppression/clean-prose-mentions-directive.ts"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/oxlint/ts-suppression/violation-bare-expect-error.ts",
+          "examples/guardrails/fixtures/oxlint/ts-suppression/violation-nocheck.ts",
+          "examples/guardrails/fixtures/oxlint/ts-suppression/violation-ts-ignore.ts"
+        ]
+      }
+    },
+    {
+      "id": "code.no-blanket-lint-disable",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "A lint suppression names the rule it disables.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.ts",
+          "bin/**/*.ts",
+          "scripts/**/*.mjs",
+          "examples/**/*.mjs"
+        ],
+        "surfaces": [
+          "code"
+        ]
+      },
+      "asserts": {
+        "subject": "blanket-lint-disable",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/oxlint-rule.mjs",
+          "unicorn/no-abusive-eslint-disable",
+          "{file}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-397",
+          "summary": "Anti-slop candidate: unjustified suppressions. A disable comment without a rule name hides every future finding on that line or file."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-named-rule.js",
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-no-directive.js",
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-prose.js"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-file-wide.js",
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-line.js",
+          "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-next-line.js"
+        ]
+      }
+    },
+    {
+      "id": "code.no-unused-declarations",
+      "version": 2,
+      "kind": "invariant",
+      "intent": "No unused imports, locals or functions are left behind.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.ts",
+          "bin/**/*.ts"
+        ],
+        "surfaces": [
+          "code"
+        ]
+      },
+      "asserts": {
+        "subject": "unused-declaration",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/oxlint-rule.mjs",
+          "eslint/no-unused-vars",
+          "{file}",
+          "{\"ignoreRestSiblings\":true}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-397",
+          "summary": "Anti-slop candidate: redundant code left after an edit. Oxlint rule, syntactic."
+        },
+        {
+          "source": "audit",
+          "ref": "PER-397",
+          "summary": "v1 flagged the omit-by-rest pattern used in src/frontend-design.ts (1 false positive of 4 clean fixtures, and the only finding on this repository's code). v2 sets ignoreRestSiblings."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/clean-all-used.ts",
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/clean-callback-position.ts",
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/clean-rest-omits-key.ts",
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/clean-rest-sibling-omits-field.ts"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/violation-unused-function.ts",
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/violation-unused-import.ts",
+          "examples/guardrails/fixtures/oxlint/no-unused-vars/violation-unused-local.ts"
+        ]
+      }
+    },
+    {
+      "id": "code.no-unnecessary-type-assertion",
+      "version": 1,
+      "kind": "invariant",
+      "intent": "No type assertion that does not change the type.",
+      "contract": "enforceable-guardrails",
+      "scope": {
+        "paths": [
+          "src/**/*.ts",
+          "bin/**/*.ts"
+        ],
+        "surfaces": [
+          "code"
+        ]
+      },
+      "asserts": {
+        "subject": "unnecessary-type-assertion",
+        "expectation": "forbidden"
+      },
+      "verifier": {
+        "kind": "command",
+        "command": [
+          "node",
+          "examples/guardrails/checks/oxlint-rule.mjs",
+          "typescript/no-unnecessary-type-assertion",
+          "{file}"
+        ]
+      },
+      "severity": "advisory",
+      "status": "shadow",
+      "provenance": [
+        {
+          "source": "ticket",
+          "ref": "PER-397",
+          "summary": "Anti-slop candidate: redundant code. Type-aware Oxlint rule: needs a tsconfig.json and the type-aware backend, so it is measured separately."
+        }
+      ],
+      "owner": "Example Owner",
+      "review_by": "2027-03-01",
+      "exceptions": [],
+      "fixtures": {
+        "positive": [
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-as-const.ts",
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-narrowing-from-unknown.ts",
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/clean-optional-member.ts"
+        ],
+        "negative": [
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-non-null-on-required.ts",
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-same-type.ts",
+          "examples/guardrails/fixtures/oxlint/unnecessary-assertion/violation-string-to-string.ts"
+        ]
+      }
+    }
+  ]
+}

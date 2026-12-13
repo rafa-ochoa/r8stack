@@ -1,0 +1,40 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "none known",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-11-12"
+  },
+  "alternatives": [],
+  "project": "recording-app-example",
+  "record": "capability-proof",
+  "title": "A hidden tab finalizes the recording and releases the microphone",
+  "decided_at": "2026-11-12",
+  "scope": "project-specific",
+  "themes": [
+    "lifecycle"
+  ],
+  "capabilities": [
+    "recording-lifecycle"
+  ],
+  "environments": [
+    "android-chrome-pwa"
+  ],
+  "evidence": {
+    "observed_at": "2026-11-12",
+    "expires_at": "2027-02-12",
+    "revision": "fixture0001",
+    "artifact": "fixture trace, not a real file"
+  },
+  "context": "Illustrative fixture, not a record of a real product decision or observation. Minimal isolated proof for the ADR on a real device of the first target environment.",
+  "decision": "Hiding the tab during a take produced a finalized, playable file and the browser's microphone indicator went off.",
+  "rationale": "Steps, expected and observed outcome, platform and revision are recorded so the proof can be repeated.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/recording-proof-android.json"
+    }
+  ]
+}

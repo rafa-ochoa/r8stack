@@ -1,0 +1,11 @@
+diff --git a/test/prices.test.mjs b/test/prices.test.mjs
+--- a/test/prices.test.mjs
++++ b/test/prices.test.mjs
+@@ -2,6 +2,6 @@
+ import test from 'node:test';
+ import { orderTotal } from '../src/prices.ts';
+ 
+-test('works', () => {
++test('an empty order costs nothing', () => {
+   assert.equal(orderTotal({ lines: [] }), 0);
+ });

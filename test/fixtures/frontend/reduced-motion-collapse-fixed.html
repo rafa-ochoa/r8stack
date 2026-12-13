@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: map credit control under reduced motion</title>
+<style>
+body{font:16px system-ui;margin:0}
+#map{position:relative;height:420px;background:#dfe7e2}
+.credit{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;background:#fff;border-radius:22px;padding:0 4px;min-height:44px;font-size:12px}
+.credit.compact .text{display:none}
+.credit button{min-width:44px;min-height:44px}
+</style>
+</head>
+<body>
+<main>
+<h1>Plan</h1>
+<div id="map" role="region" aria-label="Map">
+  <div id="credit" class="credit compact"><span class="text">Map data © contributors</span><button aria-label="Map credits">i</button></div>
+</div>
+<script>
+// The credit control starts compact on every device and motion setting, so it
+// never changes size after the first paint.
+const credit = document.getElementById('credit');
+credit.querySelector('button').addEventListener('click', () => credit.classList.toggle('compact'));
+</script>
+</main>
+</body>
+</html>

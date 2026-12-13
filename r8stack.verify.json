@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "tests",
+      "command": ["node", "--test", "test/agent-adapters.test.mjs", "test/build.test.mjs", "test/content-demos.test.mjs", "test/content-report.test.mjs", "test/context-bundle.test.mjs", "test/corpus.test.mjs", "test/dashboard.test.mjs", "test/decision-index.test.mjs", "test/decisions.test.mjs", "test/delivery-executor.test.mjs", "test/deployment-smoke.test.mjs", "test/doc-pilot.test.mjs", "test/doctor.test.mjs", "test/evidence.test.mjs", "test/feature-map.test.mjs", "test/fidelity.test.mjs", "test/frontend-check.test.mjs", "test/github-action.test.mjs", "test/guardrail-pilot.test.mjs", "test/guardrail-review.test.mjs", "test/independent-review.test.mjs", "test/init-config.test.mjs", "test/installation-docs.test.mjs", "test/intent-drift.test.mjs", "test/invariants.test.mjs", "test/oxlint-candidates.test.mjs", "test/prototype.test.mjs", "test/provenance.test.mjs", "test/receipt-summary.test.mjs", "test/regression-proof.test.mjs", "test/reporter.test.mjs", "test/repository-audit.test.mjs", "test/review-mining.test.mjs", "test/review-triggers.test.mjs", "test/runner.test.mjs", "test/shadow-mode.test.mjs", "test/validate-skill-evaluations.test.mjs", "test/visual-history.test.mjs", "test/maintainability-review.test.mjs", "test/merge-risk.test.mjs", "test/architecture-audit.test.mjs", "test/autonomy.test.mjs", "test/context-audit.test.mjs", "test/contract.test.mjs", "test/feasibility.test.mjs", "test/lifecycle-hooks.test.mjs", "test/merge-risk-policy.test.mjs", "test/requirements.test.mjs", "test/review-packet.test.mjs", "test/verification-trust.test.mjs", "test/report-pages.test.mjs", "test/frontend-regressions.test.mjs"],
+      "timeout_ms": 300000
+    },
+    {
+      "id": "skill-evaluations",
+      "command": ["node", "scripts/validate-skill-evaluations.mjs"],
+      "timeout_ms": 60000
+    }
+  ],
+  "protected_paths": [".github/workflows/**", "action.yml", "schemas/**", "r8stack.review.json"]
+}

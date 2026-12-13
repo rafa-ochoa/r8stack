@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entries": {
+    "deprecated-date-format|src/ui/LegacyInvoice.tsx": 2
+  },
+  "growth": [
+    {
+      "reason": "Initial inventory of existing debt",
+      "keys": [
+        "deprecated-date-format|src/ui/LegacyInvoice.tsx"
+      ]
+    }
+  ]
+}

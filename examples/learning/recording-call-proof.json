@@ -1,0 +1,39 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "none known",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-10-01"
+  },
+  "alternatives": [],
+  "project": "recording-app-example",
+  "record": "capability-proof",
+  "title": "Recording resumes after an incoming call",
+  "decided_at": "2026-10-01",
+  "scope": "project-specific",
+  "themes": [
+    "lifecycle"
+  ],
+  "capabilities": [
+    "recording-lifecycle"
+  ],
+  "environments": [
+    "android-chrome-pwa"
+  ],
+  "evidence": {
+    "observed_at": "2026-10-01",
+    "expires_at": "2027-01-01"
+  },
+  "invalidated_by": "a browser update changed how audio focus returns after a call",
+  "context": "Illustrative fixture, not a record of a real product decision or observation. An earlier proof, kept to show how invalidated evidence stays in the history.",
+  "decision": "After a call ended, capture resumed in the same take.",
+  "rationale": "Recorded at the time with steps and revision.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/recording-call-proof.json"
+    }
+  ]
+}

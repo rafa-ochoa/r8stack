@@ -1,0 +1,23 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "project": "r8stack",
+  "title": "The invariant registry indexes enforceable-guardrails checks instead of enforcing policy",
+  "decided_at": "2026-12-06",
+  "status": "proposed",
+  "context": "PER-392 asked for a versioned registry of invariants with owners, exceptions and review dates, extending existing skill contracts rather than adding a competing policy system.",
+  "decision": "Each registry rule names the verifier that enforces it (a frontend rule, a command, or manual review). The registry validates ownership, lifecycle, exceptions and conflicts, and enforces nothing itself.",
+  "rationale": "The enforceable-guardrails skill already forbids a general-purpose policy engine and asks for checks close to the boundary they protect. An index keeps that design and adds what a team needs over time.",
+  "alternatives": [
+    { "option": "A rule engine that evaluates policies over the code", "rejected_because": "It duplicates linters, tests and the frontend checks, and the skill rules it out." },
+    { "option": "Rules written into each SKILL.md", "rejected_because": "Skill text is instructions for agents, not executable checks, and changing it needs skill-engineering." }
+  ],
+  "uncertainty": "Conflict detection compares declared subjects; rules about the same thing with different subjects are not detected.",
+  "sources": [
+    { "kind": "linear", "ref": "PER-392" },
+    { "kind": "doc", "ref": "docs/evaluations/invariant-registry.md" }
+  ],
+  "approval": null,
+  "themes": ["guardrails", "architecture"],
+  "scope": "reusable"
+}

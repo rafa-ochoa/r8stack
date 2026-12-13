@@ -1,0 +1,14 @@
+{
+  "format": "r8stack-themes/v1",
+  "themes": [
+    {
+      "id": "architecture-lifecycle",
+      "title": "Architecture and platform lifecycle",
+      "description": "What happens to running work when the app is hidden, locked, interrupted or restarted, and what each platform allows.",
+      "tags": [
+        "architecture",
+        "lifecycle"
+      ]
+    }
+  ]
+}

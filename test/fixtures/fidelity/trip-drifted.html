@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation: trip stops</title>
+<style>
+:root{--ink:#1b1b1f;--paper:#fbfaf7;--accent:#0b57d0;--line:#d7d4cc;--space-2:8px;--space-4:16px;--radius-2:8px}
+*{box-sizing:border-box}
+body{margin:0;padding:var(--space-4);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui}
+.trip-title{font-size:24px;margin:0;font-weight:bold}
+.section-title{font-size:16px;margin:0;font-weight:bold}
+.primary{background:var(--accent);color:var(--paper);border:0;border-radius:var(--radius-2);padding:var(--space-2) var(--space-4);min-height:44px;font:16px system-ui}
+.stops{display:grid;gap:var(--space-4)}
+.stop-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+.stop{border-bottom:1px solid var(--line);padding:var(--space-2) 0}
+.status{min-height:48px}
+.skeleton{height:24px;background:var(--line);border-radius:var(--radius-2)}
+.start{background:#1a73e8;border-radius:24px}
+.trip-title{font-size:28px}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="trip-title">Saturday trip</h1>
+  <section class="stops" aria-labelledby="stops-title">
+    <h2 class="section-title" id="stops-title">Stops</h2>
+    <p class="status" role="status" aria-live="polite" style="margin:0"></p>
+    <div class="body"></div>
+  </section>
+</main>
+<script>
+const stops = [['09:30', 'Central station'], ['11:00', 'River museum'], ['13:00', 'Corner café']];
+const requested = new URLSearchParams(location.search).get("state") ?? "loaded";
+const state = requested === "started" ? "loaded" : requested;
+const status = document.querySelector('.status');
+const body = document.querySelector('.body');
+status.textContent = { empty: 'No stops yet.', loading: 'Loading stops…', loaded: `${stops.length} stops planned.`, error: 'Stops could not load. Your plan is saved; try again.' }[state];
+if (state === 'empty') body.innerHTML = '<button type="button" class="primary add">Add a first stop</button>';
+else if (state === 'loading') body.innerHTML = '<div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>';
+else if (state === 'error') body.innerHTML = '';
+else body.innerHTML = `<ol class="stop-list">${stops.map(([time, name]) => `<li class="stop">${name} · ${time}</li>`).join('')}</ol><button type="button" class="primary start">Start the trip</button>`;
+document.querySelector('.start')?.addEventListener('click', event => { event.target.textContent = 'Started!'; });
+</script>
+</body>
+</html>

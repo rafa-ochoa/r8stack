@@ -1,0 +1,45 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "Interruptions such as incoming calls are proven only on one environment.",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-11-10"
+  },
+  "alternatives": [
+    {
+      "option": "Keep recording in the background in the PWA",
+      "rejected_because": "No proof on a real device in either environment; an available API is not reliable behavior."
+    },
+    {
+      "option": "Build a native app first",
+      "rejected_because": "Migration cost before a single proof exists in the PWA."
+    }
+  ],
+  "project": "recording-app-example",
+  "record": "adr",
+  "title": "Recordings stop and are finalized when the app is hidden",
+  "decided_at": "2026-11-10",
+  "scope": "reusable",
+  "themes": [
+    "architecture",
+    "lifecycle"
+  ],
+  "capabilities": [
+    "recording-lifecycle"
+  ],
+  "environments": [
+    "ios-safari-pwa",
+    "android-chrome-pwa"
+  ],
+  "context": "Illustrative fixture, not a record of a real product decision or observation. A voice-recording PWA, modeled on the recording lifecycle question in PER-398, had to say what happens to a recording when the person leaves the app, switches tabs, locks the screen or gets a call.",
+  "decision": "When the app is hidden, the recording stops, the audio captured so far is finalized and saved, and the microphone is released. The person resumes by starting a new take.",
+  "rationale": "It is the only behavior that can be checked the same way in both target environments, and it never leaves the microphone open without a visible app.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/recording-adr.json"
+    }
+  ]
+}

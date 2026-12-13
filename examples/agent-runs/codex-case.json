@@ -1,0 +1,11 @@
+{
+  "agent": "codex",
+  "model": "gpt-5.5-codex",
+  "effort": "medium",
+  "run": 1,
+  "skill": { "name": "verify-regression-tests", "revision": "0000000000000000000000000000000000000000", "side": "candidate", "repository": "." },
+  "evaluation": { "skill": "verify-regression-tests", "revision": "0000000000000000000000000000000000000000", "case_id": 1 },
+  "fixture": { "repository": "../fixture-repository", "revision": "0000000000000000000000000000000000000000", "setup": [["pnpm", "install", "--frozen-lockfile"]] },
+  "prompt": "Replace with the fixed evaluation prompt for this case.",
+  "budget": { "timeout_ms": 600000 }
+}

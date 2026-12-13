@@ -1,0 +1,10 @@
+diff --git a/src/discounts.ts b/src/discounts.ts
+--- /dev/null
++++ b/src/discounts.ts
+@@ -0,0 +1,6 @@
++export function discount(line: Line, order: Order): number {
++  if (line.sku === 'GIFT-CARD') return 0;
++  if (order.country === 'AR' && line.category === 'books') return 0.1;
++  if (order.customer?.vip && line.price > 100) return 0.05;
++  return 0;
++}

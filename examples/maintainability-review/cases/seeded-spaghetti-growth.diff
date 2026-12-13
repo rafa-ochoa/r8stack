@@ -1,0 +1,15 @@
+diff --git a/src/prices.ts b/src/prices.ts
+--- a/src/prices.ts
++++ b/src/prices.ts
+@@ -1,7 +1,10 @@
+ export function orderTotal(order: Order): number {
+   let total = 0;
+   for (const line of order.lines) {
+-    total += line.price * line.quantity;
++    if (line.sku === 'GIFT-CARD') continue;
++    if (order.country === 'AR' && line.category === 'books') total += line.price * line.quantity * 0.9;
++    else if (order.customer?.vip && line.price > 100) total += line.price * line.quantity * 0.95;
++    else total += line.price * line.quantity;
+   }
+   return total;
+ }

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "viewports": [{ "name": "desktop", "width": 1280, "height": 800 }],
+  "pages": [
+    { "id": "cart", "url": "file:test/fixtures/frontend/explore-crash.html", "settle_ms": 300 },
+    { "id": "plans", "url": "file:test/fixtures/frontend/narrow-overflow.html", "settle_ms": 300 },
+    { "id": "settings", "url": "file:test/fixtures/frontend/dialog-ok.html", "settle_ms": 300 }
+  ],
+  "layout_shift_threshold": 0,
+  "ignore_errors": ["_vercel/insights"],
+  "explore": { "seed": 11, "runs": 2, "steps": 40, "pages": ["cart"] },
+  "properties": { "seed": 5, "samples": 6, "width": [320, 1280], "text_scale": [1, 2], "pages": ["plans"] },
+  "statecharts": [
+    {
+      "id": "name-dialog",
+      "page": "settings",
+      "initial": "closed",
+      "states": {
+        "closed": { "visible": "#open", "hidden": ["#dialog"] },
+        "open": { "visible": "#dialog", "after_reload": "closed" }
+      },
+      "transitions": [
+        { "from": "closed", "event": { "click": "#open" }, "to": "open", "repeat_safe": true },
+        { "from": "open", "event": { "press": "Escape" }, "to": "closed" },
+        { "from": "open", "event": { "click": "#close" }, "to": "closed" }
+      ],
+      "forbidden": [{ "from": "closed", "event": { "press": "Escape" } }]
+    }
+  ],
+  "lighthouse": { "categories": ["performance", "accessibility", "best-practices"], "pages": ["settings"] }
+}

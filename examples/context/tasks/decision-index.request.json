@@ -1,0 +1,46 @@
+{
+  "format": "r8stack-context-request/v1",
+  "task": "PER-385",
+  "summary": "Build a chronological decision timeline and a thematic index across projects, in portable Markdown, from the decision notes that PER-382 writes. Link to originals instead of copying them.",
+  "paths": [
+    "src/decision-index.ts",
+    "docs/decisions/**",
+    "test/decision-index.test.mjs"
+  ],
+  "themes": [
+    "publication",
+    "guardrails",
+    "architecture"
+  ],
+  "exclude": [],
+  "private_paths": [
+    ".r8stack/**"
+  ],
+  "max_bytes": 12000,
+  "sources": {
+    "decisions_dir": "docs/decisions",
+    "registry": "examples/guardrails/invariants.json",
+    "memory_dir": "examples/context/memory"
+  },
+  "code_refs": [
+    {
+      "path": "src/decisions.ts",
+      "why": "Writes the notes and their front matter (id, date, status, tags, scope, sources); the index must read the same fields."
+    },
+    {
+      "path": "src/context-bundle.ts",
+      "why": "parseDecisionNote already reads that front matter; reuse it instead of writing a second parser."
+    },
+    {
+      "path": "docs/evaluations/decision-capture.md",
+      "why": "Rules for approval, idempotence and personal data that the index must keep."
+    }
+  ],
+  "always": [
+    {
+      "path": "docs/delivery-flow-spec.md",
+      "heading": "Authorization boundary",
+      "why": "agents never merge, deploy or publish without the owner"
+    }
+  ]
+}

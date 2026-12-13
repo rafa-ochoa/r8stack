@@ -1,0 +1,7 @@
+{
+  "intent": "Fix the cart total for multi-quantity lines",
+  "decisions": "Kept rounding in the server, not the view",
+  "risk": "low; read-only display change",
+  "rollback": "revert the commit",
+  "follow_up": "none"
+}

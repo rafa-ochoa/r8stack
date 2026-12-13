@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "a behaviour-preserving refactor of the stale-revision check is not flagged",
+  "test": {
+    "command": ["node", "--test", "test/evidence.test.mjs"],
+    "fixed_paths": ["test/evidence.test.mjs"],
+    "timeout_ms": 60000
+  },
+  "intended_failure": "not ok \\d+ - a receipt from a different commit is outdated and cannot pass",
+  "defect": { "kind": "patch", "patch": "examples/regression-proof/name-revision-check.patch" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

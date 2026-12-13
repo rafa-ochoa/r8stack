@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "mobile", "width": 390, "height": 844, "mobile": true },
+    { "name": "small-mobile", "width": 320, "height": 640, "mobile": true }
+  ],
+  "pages": [
+    { "id": "valid", "url": "file:test/fixtures/frontend/valid.html" },
+    { "id": "layout-shift", "url": "file:test/fixtures/frontend/layout-shift.html" }
+  ],
+  "layout_shift_threshold": 0.1,
+  "min_touch_target_px": 44
+}

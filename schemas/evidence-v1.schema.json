@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rafa-ochoa/r8stack/schemas/evidence-v1.schema.json",
+  "title": "r8stack evidence receipt v1",
+  "description": "What a runner observed for one exact revision. Semantic rules that JSON Schema cannot express (exit code consistent with status, revision matching, stale and dirty handling, artifact hashes, secret and personal-data scanning, criterion-to-check mappings) are enforced by src/evidence.ts.",
+  "type": "object",
+  "required": ["format", "source", "producer", "revision", "dirty", "created_at", "environment", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "r8stack-evidence/v1" },
+    "source": { "enum": ["runner", "agent-reported"] },
+    "producer": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } }
+    },
+    "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "dirty": { "type": "boolean" },
+    "dirty_paths": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "format": "date-time" },
+    "environment": {
+      "type": "object",
+      "required": ["platform", "arch", "node", "ci"],
+      "properties": {
+        "platform": { "type": "string" },
+        "arch": { "type": "string" },
+        "node": { "type": "string" },
+        "ci": { "type": "boolean" }
+      }
+    },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+    "criteria": {
+      "type": "array",
+      "description": "Optional acceptance-to-evidence matrix. Each criterion maps to checks in this receipt.",
+      "items": { "$ref": "#/$defs/criterion" }
+    },
+    "deployment": { "$ref": "#/$defs/deployment" },
+    "trust": {
+      "type": "object",
+      "description": "Optional. The verification config that ran and the protected files it relied on, hashed when the run started.",
+      "additionalProperties": false,
+      "required": ["config", "protected"],
+      "properties": {
+        "config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256", "version"],
+          "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "version": { "type": "integer" } }
+        },
+        "protected": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": false, "required": ["path", "sha256"], "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^([0-9a-f]{64}|missing)$" } } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "properties": {
+        "path": { "type": "string", "description": "Relative to the artifact root; never absolute or outside it." },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": ["id", "command", "status", "exit_code", "started_at", "finished_at", "duration_ms", "artifacts"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "status": { "enum": ["passed", "failed", "timed-out", "error", "skipped", "inconclusive"] },
+        "exit_code": { "type": ["integer", "null"] },
+        "signal": { "type": ["string", "null"] },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "duration_ms": { "type": "number", "minimum": 0 },
+        "reason": { "type": "string", "description": "Required for skipped, inconclusive, error and timed-out." },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "required": ["id", "expected", "verifiers", "artifacts", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$", "description": "Stable criterion ID, e.g. PER-257.AC1. Never reused for a different criterion." },
+        "expected": { "type": "string", "minLength": 1, "description": "The behaviour that must be observed." },
+        "verifiers": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Check IDs that prove the criterion; smoke checks are written smoke:<id>." },
+        "artifacts": { "type": "array", "items": { "type": "string" }, "description": "Artifact paths recorded by the verifier checks." },
+        "status": { "enum": ["passed", "failed", "skipped", "inconclusive"] },
+        "reason": { "type": "string", "description": "Required unless passed." }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "required": ["approved_revision", "deployed_revision", "environment", "provider", "deployment_id", "status", "observed_at", "smoke_checks"],
+      "properties": {
+        "approved_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "deployed_revision": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "environment": { "type": "string" },
+        "provider": { "type": "string" },
+        "deployment_id": { "type": ["string", "null"] },
+        "status": { "enum": ["pending", "succeeded", "failed", "skipped", "inconclusive"] },
+        "observed_at": { "type": "string", "format": "date-time" },
+        "smoke_checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    }
+  }
+}

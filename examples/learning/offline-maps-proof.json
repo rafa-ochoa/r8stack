@@ -1,0 +1,38 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "none known",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-06-01"
+  },
+  "alternatives": [],
+  "project": "photo-app-example",
+  "record": "capability-proof",
+  "title": "Downloaded maps open offline after a restart",
+  "decided_at": "2026-06-01",
+  "scope": "project-specific",
+  "themes": [
+    "lifecycle"
+  ],
+  "capabilities": [
+    "offline-storage"
+  ],
+  "environments": [
+    "ios-safari-pwa"
+  ],
+  "evidence": {
+    "observed_at": "2026-06-01",
+    "expires_at": "2026-09-01"
+  },
+  "context": "Illustrative fixture, not a record of a real product decision or observation. A second project, so retrieval crosses projects.",
+  "decision": "Maps saved for offline use opened with no network after the app was closed and reopened.",
+  "rationale": "Recorded with steps and revision.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/offline-maps-proof.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture: design on tokens</title>
+<style>
+:root{--ink:#1b1b1f;--paper:#fbfaf7;--accent:#0b57d0;--line:#d7d4cc;--space-2:8px;--space-4:16px;--space-6:24px;--radius-2:8px}
+body{margin:0;padding:var(--space-4);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui}
+h1{font-size:24px;margin:0 0 var(--space-2)}
+.order{border:1px solid var(--line);border-radius:var(--radius-2);padding:var(--space-4);display:grid;gap:var(--space-2)}
+button{background:var(--accent);color:var(--paper);border:0;border-radius:var(--radius-2);padding:var(--space-2) var(--space-4);min-height:44px;font:16px system-ui}
+.badge-brand{background:#ff5a1f;color:var(--ink);padding:0 var(--space-2);border-radius:var(--radius-2);font-size:16px}
+</style></head><body><main><h1>Your order</h1><section class="order"><p>Two prints, ready on Friday.</p><span class="badge-brand">Partner</span><button id="pay">Pay now</button></section></main></body></html>

@@ -1,0 +1,13 @@
+{
+  "format": "r8stack-intent/v1",
+  "ticket": "PER-0000",
+  "intent": "An account owner can export their reading history as CSV without waiting on the page.",
+  "base_revision": "0000000000000000000000000000000000000000",
+  "approved": { "by": "Example Owner", "at": "2026-12-06" },
+  "scope": { "paths": ["src/export/**", "test/export/**"] },
+  "criteria": [
+    { "id": "AC-1", "text": "Requesting an export returns immediately and shows that the file is being prepared.", "tests": ["test/export/request.test.mjs"] },
+    { "id": "AC-2", "text": "The CSV has one row per book with title, author and finished date.", "tests": ["test/export/csv.test.mjs"] }
+  ],
+  "amendments": []
+}

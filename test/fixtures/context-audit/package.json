@@ -1,0 +1,8 @@
+{
+  "name": "context-audit-fixture",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": { "test": "node --test", "build": "node build.mjs", "lint": "node lint.mjs" },
+  "dependencies": { "react": "19.0.0" },
+  "devDependencies": { "typescript": "5.9.0" }
+}

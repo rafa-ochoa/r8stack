@@ -1,0 +1,30 @@
+{
+  "name": "cart total multiplies price by quantity",
+  "working_revision": "c0ffee0000000000000000000000000000000263",
+  "classification": "caught",
+  "reason": "the intended assertion failed on the broken copy and passed when restored",
+  "runs": [
+    {
+      "phase": "working",
+      "result": {
+        "status": "passed",
+        "duration_ms": 900
+      }
+    },
+    {
+      "phase": "broken",
+      "result": {
+        "status": "failed",
+        "duration_ms": 950
+      },
+      "intended_failure_observed": true
+    },
+    {
+      "phase": "restored",
+      "result": {
+        "status": "passed",
+        "duration_ms": 910
+      }
+    }
+  ]
+}

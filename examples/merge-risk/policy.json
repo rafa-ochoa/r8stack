@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "policy_files": [
+    ".github/workflows/**",
+    "action.yml",
+    "r8stack.verify.json",
+    "r8stack.review.json",
+    "examples/merge-risk/policy.json",
+    "**/invariants.json",
+    "examples/guardrails/checks/**"
+  ],
+  "policy_owner": "@repo-owner",
+  "critical_categories": [
+    "auth",
+    "migrations"
+  ]
+}

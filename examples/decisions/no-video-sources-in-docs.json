@@ -1,0 +1,25 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "project": "r8stack",
+  "title": "Repository docs do not cite video sources, and a check enforces it",
+  "decided_at": "2026-12-06",
+  "status": "approved",
+  "context": "The owner asked that repository documentation never cite video creators or talks as sources, even when a ticket names them. One skill README still did. PER-395 used this rule to demonstrate the guardrail lifecycle.",
+  "decision": "The video citation is removed from the skill README, and a test runs examples/guardrails/checks/no-video-sources.mjs over every tracked Markdown file.",
+  "rationale": "The rule is the owner's. A check costs about 30 ms and stops the next citation at review instead of relying on memory.",
+  "alternatives": [
+    { "option": "Keep the citation and its link", "rejected_because": "It breaks the owner's rule." },
+    { "option": "Keep the person's name without the link", "rejected_because": "The rule asks to describe the idea without the person or the video." },
+    { "option": "Rely on review instead of a check", "rejected_because": "The citation had already passed review once." }
+  ],
+  "uncertainty": "The check matches video links, not names. A citation by name only would still need review.",
+  "sources": [
+    { "kind": "linear", "ref": "PER-395" },
+    { "kind": "doc", "ref": "docs/evaluations/guardrail-maintenance.md" },
+    { "kind": "session", "ref": "owner-thread-2026-12-05-2" }
+  ],
+  "approval": { "by": "repository owner", "at": "2026-12-05" },
+  "themes": ["publication", "guardrails"],
+  "scope": "project-specific"
+}

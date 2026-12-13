@@ -1,0 +1,9 @@
+diff --git a/src/prices.ts b/src/prices.ts
+--- a/src/prices.ts
++++ b/src/prices.ts
+@@ -1,4 +1,5 @@
+ export function orderTotal(order: Order): number {
++  if (order.lines.length === 0) return 0;
+   let total = 0;
+   for (const line of order.lines) {
+     total += line.price * line.quantity;

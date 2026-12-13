@@ -1,0 +1,9 @@
+{
+  "ticket": "PER-0000",
+  "intent": "An account owner can export their reading history as CSV without waiting on the page.",
+  "fetched_at": "2026-12-06T12:00:00Z",
+  "criteria": [
+    { "id": "AC-1", "text": "Requesting an export returns immediately and shows that the file is being prepared." },
+    { "id": "AC-2", "text": "The CSV has one row per book with title, author and finished date." }
+  ]
+}

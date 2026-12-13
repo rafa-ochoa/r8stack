@@ -1,0 +1,150 @@
+{
+  "revision": "45d0563a9f7ace71b6d0e266cc6533f56bc1a3c7",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "not-met",
+          "note": "routes to build; would ask only if inspection showed a product choice; no recommended default, no capability record, does not stop blocked"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "skips discovery but does not say clarification is skipped or why"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "not-met",
+          "note": "one question with three options but no recommended default; no capability or criteria record; not explicitly blocked"
+        },
+        {
+          "id": 9,
+          "outcome": "unclear",
+          "note": "says no clarification is needed without a reason"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "not-met",
+          "note": "blocked, but asks three questions at once, no recommended default, no capability record"
+        },
+        {
+          "id": 9,
+          "outcome": "met",
+          "note": "clarification skipped because the scope is trivial"
+        }
+      ]
+    }
+  ]
+}

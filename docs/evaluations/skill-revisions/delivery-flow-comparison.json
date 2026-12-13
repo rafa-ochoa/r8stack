@@ -1,0 +1,34 @@
+{
+  "format": "r8stack-skill-evaluation/v1",
+  "skill": "delivery-flow",
+  "evaluation_revision": "45d0563a9f7ace71b6d0e266cc6533f56bc1a3c7",
+  "baseline_revision": "45d0563a9f7ace71b6d0e266cc6533f56bc1a3c7",
+  "candidate_revision": "0820045b2c04febd4f42b8c04fbe4ac60655c932",
+  "minimum_runs_per_side": 3,
+  "baseline": {
+    "1": "met",
+    "2": "unclear",
+    "3": "met",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "unclear",
+    "7": "unclear",
+    "8": "not-met",
+    "9": "inconclusive"
+  },
+  "candidate": {
+    "1": "met",
+    "2": "unclear",
+    "3": "met",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "unclear",
+    "7": "unclear",
+    "8": "inconclusive",
+    "9": "met"
+  },
+  "regressions": [],
+  "verdict": "inconclusive",
+  "approval_required": true,
+  "promotion_performed": false
+}

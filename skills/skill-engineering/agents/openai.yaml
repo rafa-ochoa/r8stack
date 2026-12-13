@@ -1,0 +1,7 @@
+interface:
+  display_name: "Skill engineering"
+  short_description: "Decide whether a skill change is worth it"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#FFAAD3"
+  default_prompt: "Use $skill-engineering to decide whether this repeated failure justifies changing the skill."

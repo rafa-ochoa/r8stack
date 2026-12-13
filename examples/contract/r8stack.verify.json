@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "checks": [
+    { "id": "lint", "command": ["node", "lint.mjs"], "timeout_ms": 60000 },
+    { "id": "tests", "command": ["node", "--test", "test/*.test.mjs"], "timeout_ms": 120000 },
+    { "id": "export-e2e", "command": ["node", "--test", "e2e/export.test.mjs"], "timeout_ms": 120000, "flows": ["export-csv"] }
+  ]
+}

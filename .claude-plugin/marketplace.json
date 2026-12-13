@@ -1,0 +1,12 @@
+{
+  "name": "r8stack",
+  "description": "r8stack skills for Claude Code",
+  "owner": { "name": "Rafa Ochoa" },
+  "plugins": [
+    {
+      "name": "r8stack",
+      "source": "./",
+      "description": "Seven skills so you know what your coding agent actually checked: build the real user outcome, verify the exact revision, prove tests catch their bugs, and stop before merge or deploy."
+    }
+  ]
+}

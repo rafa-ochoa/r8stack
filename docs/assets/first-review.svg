@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 184" role="img" aria-labelledby="title desc">
+<title id="title">From a change to a review</title>
+<desc id="desc">Review a change, check the evidence, and see what still needs attention.</desc>
+<rect width="840" height="184" rx="18" fill="#101721"/>
+<g fill="none" stroke-width="2">
+  <path stroke="#475971" d="M164 68H378M462 68H676"/>
+  <path stroke="#95A9C3" d="m366 57 12 11-12 11m298-22 12 11-12 11"/>
+  <g stroke="#BCA7FF">
+    <circle cx="122" cy="68" r="42"/>
+    <path d="M111 49v38m0-21c0 13 22 6 22-8"/>
+    <g fill="#101721"><circle cx="111" cy="49" r="5"/><circle cx="111" cy="87" r="5"/><circle cx="133" cy="54" r="5"/></g>
+  </g>
+  <g stroke="#66DFC3">
+    <circle cx="420" cy="68" r="42"/>
+    <path stroke-width="3" d="m398 57 5 5 9-11m-14 27 5 5 9-11m10-15h19m-19 21h19"/>
+  </g>
+  <g stroke="#FFC084">
+    <circle cx="718" cy="68" r="42"/>
+    <path d="M695 68h46m-17-17 17 17-17 17"/>
+
+  </g>
+</g>
+<g text-anchor="middle" fill="#F1F3F7" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="400">
+  <text x="122" y="155">Your change</text><text x="420" y="155">Checks run</text><text x="718" y="155">Next step</text>
+</g>
+</svg>

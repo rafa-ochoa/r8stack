@@ -1,0 +1,12 @@
+[
+ {
+  "post": "A test that protects nothing",
+  "channel": "linkedin",
+  "path": "/example/r8stack/blob/main/docs/content/transcripts/weak-test.txt"
+ },
+ {
+  "post": "Stale receipt",
+  "channel": "linkedin",
+  "path": "/example/r8stack/blob/main/docs/content/transcripts/stale-receipt.txt"
+ }
+]

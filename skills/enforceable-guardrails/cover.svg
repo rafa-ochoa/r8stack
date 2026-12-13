@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+<title id="title">One rule, two outcomes</title><desc id="desc">Test both outcomes with the same rule.</desc>
+<rect width="800" height="450" fill="#0D1117"/>
+<g transform="translate(35 10) scale(0.78125)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#FFC084" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#FFC084" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="99" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#FFC084" text-anchor="start">Enforceable guardrails</text>
+<text x="764" y="48" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" fill="#B9C5D3" text-anchor="end">r8stack</text>
+<path d="M36 69H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="132" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="52" fill="#F1F3F7" text-anchor="start">One rule, two outcomes</text>
+<path d="M55 213H240 Q330 213 384 171T540 171H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 213 Q330 213 384 255T540 255H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 218H240 Q330 218 384 176T540 176H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 218 Q330 218 384 260T540 260H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 223H240 Q330 223 384 181T540 181H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 223 Q330 223 384 265T540 265H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 228H240 Q330 228 384 186T540 186H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 228 Q330 228 384 270T540 270H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 233H240 Q330 233 384 191T540 191H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 233 Q330 233 384 275T540 275H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 238H240 Q330 238 384 196T540 196H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 238 Q330 238 384 280T540 280H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 243H240 Q330 243 384 201T540 201H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 243 Q330 243 384 285T540 285H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 248H240 Q330 248 384 206T540 206H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 248 Q330 248 384 290T540 290H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 253H240 Q330 253 384 211T540 211H565" fill="none" stroke="#FFC084" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 253 Q330 253 384 295T540 295H565" fill="none" stroke="#FF987F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="135" cy="233" r="23" stroke="#FFC084" stroke-width="2" fill="#0D1117"/>
+<path d="M135 233m-11 0h22m-9-9 9 9-9 9" fill="none" stroke="#FFC084" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566" cy="191" r="23" stroke="#FFC084" stroke-width="2" fill="#FFC084"/>
+<path d="M566 191m-10 0 7 7 14-15" fill="none" stroke="#0D1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566" cy="275" r="23" stroke="#FF987F" stroke-width="2" fill="#0D1117"/>
+<path d="M566 275m-7-7 14 14m0-14-14 14" fill="none" stroke="#FF987F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610" y="200" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Current</text>
+<text x="610" y="284" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Stale</text>
+<text x="48" y="333" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Revision check</text>
+<path d="M36 366H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="414" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="29" fill="#F1F3F7" text-anchor="start">Test both outcomes with the same rule.</text>
+</svg>

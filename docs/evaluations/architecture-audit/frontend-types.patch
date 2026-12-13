@@ -1,0 +1,164 @@
+diff --git a/src/frontend-check.ts b/src/frontend-check.ts
+index 23a8d0c..ae429cc 100644
+--- a/src/frontend-check.ts
++++ b/src/frontend-check.ts
+@@ -15,15 +15,16 @@ import type { DataStatesConfig } from './frontend-states.ts';
+ import { checkDesign, validateDesignConfig } from './frontend-design.ts';
+ import type { DesignConfig } from './frontend-design.ts';
+ import { renderFrontendMarkdown } from './frontend-markdown.ts';
++import { FRONTEND_FORMAT } from './frontend-types.ts';
++import type { CheckOutcome, Finding, FindingKind, FrontendReport, PageConfig, Viewport } from './frontend-types.ts';
++export { FRONTEND_FORMAT } from './frontend-types.ts';
++export type { CheckOutcome, Finding, FindingKind, FrontendReport, PageConfig, Viewport } from './frontend-types.ts';
+ import { checkMotion, validateMotionConfig } from './frontend-motion.ts';
+ import type { MotionConfig } from './frontend-motion.ts';
+ import { artifactPath, isSafeName, SAFE_NAME_RULE } from './safe-path.ts';
+ import { openLocalContext } from './local-requests.ts';
+ 
+-export const FRONTEND_FORMAT = 'r8stack-frontend-report/v1';
+ 
+-export interface Viewport { name: string; width: number; height: number; mobile?: boolean }
+-export interface PageConfig { id: string; url: string; viewports?: string[]; settle_ms?: number }
+ export interface FrontendConfig {
+   version: 1;
+   viewports: Viewport[];
+@@ -40,30 +41,8 @@ export interface FrontendConfig {
+   motion?: MotionConfig;
+ }
+ 
+-export type FindingKind = 'deterministic' | 'heuristic';
+-export interface Finding {
+-  rule: string;
+-  kind: FindingKind;
+-  page: string;
+-  viewport: string;
+-  message: string;
+-  value?: number;
+-  selector?: string;
+-}
+ 
+-export interface CheckOutcome { rule: string; status: 'ran' | 'skipped'; reason?: string }
+ 
+-export interface FrontendReport {
+-  format: typeof FRONTEND_FORMAT;
+-  verdict: 'passed' | 'failed' | 'skipped';
+-  deterministic_findings: number;
+-  heuristic_findings: number;
+-  findings: Finding[];
+-  checks: CheckOutcome[];
+-  artifacts: string[];
+-  behavior?: { explore?: { seed: number; runs: number; steps: number }; properties?: { seed: number; samples: number }; statecharts?: Record<string, number>; data_states?: Record<string, number>; lighthouse?: Record<string, Record<string, number>>; design?: { exceptions_applied: number }; motion?: { observed: number } };
+-  created_at: string;
+-}
+ 
+ export const defaultViewports: Viewport[] = [
+   { name: 'desktop', width: 1280, height: 800 },
+diff --git a/src/frontend-design.ts b/src/frontend-design.ts
+index 2c309e1..fa2389d 100644
+--- a/src/frontend-design.ts
++++ b/src/frontend-design.ts
+@@ -6,7 +6,7 @@
+ // (cards nested in cards, decorative gradients) are heuristic: a person
+ // decides whether they add value.
+ 
+-import type { Finding } from './frontend-check.ts';
++import type { Finding } from './frontend-types.ts';
+ 
+ export interface DesignTokens {
+   colors?: string[];
+diff --git a/src/frontend-explore.ts b/src/frontend-explore.ts
+index 5d9583b..c56d200 100644
+--- a/src/frontend-explore.ts
++++ b/src/frontend-explore.ts
+@@ -10,12 +10,13 @@ import { createRequire } from 'node:module';
+ import { join } from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ 
+-import type { Finding, PageConfig } from './frontend-check.ts';
++import type { Finding, PageConfig } from './frontend-types.ts';
+ import { openLocalContext } from './local-requests.ts';
+ 
+ export interface ExploreConfig { seed: number; runs?: number; steps?: number; pages?: string[] }
+ export interface PropertyConfig { seed: number; samples?: number; width?: [number, number]; text_scale?: number[]; pages?: string[] }
+-export interface StatechartEvent { click?: string; press?: string; reload?: boolean; wait_ms?: number }
++export type { StatechartEvent } from './frontend-types.ts';
++import type { StatechartEvent } from './frontend-types.ts';
+ // While a transition with `fail_requests` fires, local requests whose URL
+ // contains that text answer HTTP 503, so a chart can declare what a failure
+ // looks like (the error state) and how the user recovers from it (retry).
+diff --git a/src/frontend-markdown.ts b/src/frontend-markdown.ts
+index 9adc6e8..d6702f0 100644
+--- a/src/frontend-markdown.ts
++++ b/src/frontend-markdown.ts
+@@ -2,7 +2,7 @@
+ // what to do next, and which artifact shows it. Written next to
+ // frontend-report.json; the JSON stays the source of truth.
+ 
+-import type { FrontendReport } from './frontend-check.ts';
++import type { FrontendReport } from './frontend-types.ts';
+ 
+ const actions: Record<string, string> = {
+   'runtime-errors': 'Fix the exception or console error; reproduce with the trace.',
+diff --git a/src/frontend-motion.ts b/src/frontend-motion.ts
+index fbe93ff..4cb72d3 100644
+--- a/src/frontend-motion.ts
++++ b/src/frontend-motion.ts
+@@ -9,8 +9,8 @@
+ //   judge whether the motion has a purpose.
+ 
+ 
+-import type { Finding, PageConfig, Viewport } from './frontend-check.ts';
+-import type { StatechartEvent } from './frontend-explore.ts';
++import type { Finding, PageConfig, Viewport } from './frontend-types.ts';
++import type { StatechartEvent } from './frontend-types.ts';
+ import { artifactPath } from './safe-path.ts';
+ import { openLocalContext } from './local-requests.ts';
+ 
+diff --git a/src/frontend-states.ts b/src/frontend-states.ts
+index 4357bc1..aa1c0d5 100644
+--- a/src/frontend-states.ts
++++ b/src/frontend-states.ts
+@@ -18,7 +18,7 @@
+ // states are where long messages break mobile layouts. A missing state is a
+ // deterministic finding: the selector either appears or it does not.
+ 
+-import type { Finding, PageConfig, Viewport } from './frontend-check.ts';
++import type { Finding, PageConfig, Viewport } from './frontend-types.ts';
+ import { openLocalContext } from './local-requests.ts';
+ 
+ export type StateAction = { click: string } | { fill: string; text: string } | { press: string };
+diff --git a/src/frontend-types.ts b/src/frontend-types.ts
+new file mode 100644
+index 0000000..6845c5a
+--- /dev/null
++++ b/src/frontend-types.ts
+@@ -0,0 +1,29 @@
++// Types shared by the frontend checks. Imports nothing from them, so the
++// checkers depend on this module instead of on the orchestrator.
++
++export const FRONTEND_FORMAT = 'r8stack-frontend-report/v1';
++export interface Viewport { name: string; width: number; height: number; mobile?: boolean }
++export interface PageConfig { id: string; url: string; viewports?: string[]; settle_ms?: number }
++export type FindingKind = 'deterministic' | 'heuristic';
++export interface Finding {
++  rule: string;
++  kind: FindingKind;
++  page: string;
++  viewport: string;
++  message: string;
++  value?: number;
++  selector?: string;
++}
++export interface CheckOutcome { rule: string; status: 'ran' | 'skipped'; reason?: string }
++export interface FrontendReport {
++  format: typeof FRONTEND_FORMAT;
++  verdict: 'passed' | 'failed' | 'skipped';
++  deterministic_findings: number;
++  heuristic_findings: number;
++  findings: Finding[];
++  checks: CheckOutcome[];
++  artifacts: string[];
++  behavior?: { explore?: { seed: number; runs: number; steps: number }; properties?: { seed: number; samples: number }; statecharts?: Record<string, number>; data_states?: Record<string, number>; lighthouse?: Record<string, Record<string, number>>; design?: { exceptions_applied: number }; motion?: { observed: number } };
++  created_at: string;
++}
++export interface StatechartEvent { click?: string; press?: string; reload?: boolean; wait_ms?: number }

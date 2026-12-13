@@ -1,0 +1,36 @@
+{
+  "format": "r8stack-context-request/v1",
+  "task": "PER-380",
+  "summary": "Update the community verification challenge instructions in docs/community to match what the CLI does today.",
+  "paths": [
+    "docs/community/**"
+  ],
+  "themes": [
+    "publication"
+  ],
+  "private_paths": [
+    ".r8stack/**"
+  ],
+  "max_bytes": 12000,
+  "always": [
+    {
+      "path": "docs/delivery-flow-spec.md",
+      "heading": "Authorization boundary",
+      "why": "agents never merge, deploy or publish without the owner"
+    }
+  ],
+  "sources": {
+    "decisions_dir": "docs/decisions",
+    "memory_dir": "examples/context/memory"
+  },
+  "code_refs": [
+    {
+      "path": "docs/community/verification-challenge.md",
+      "why": "The page to update."
+    },
+    {
+      "path": "docs/getting-started.md",
+      "why": "The install and first-run steps the challenge should point to."
+    }
+  ]
+}

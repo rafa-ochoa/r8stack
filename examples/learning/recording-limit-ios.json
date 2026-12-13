@@ -1,0 +1,38 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "Behavior may change with an operating system update; the evidence expires.",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-11-14"
+  },
+  "alternatives": [],
+  "project": "recording-app-example",
+  "record": "platform-limitation",
+  "title": "An installed PWA cannot keep capturing audio while the screen is locked",
+  "decided_at": "2026-11-14",
+  "scope": "reusable",
+  "themes": [
+    "lifecycle"
+  ],
+  "capabilities": [
+    "recording-lifecycle"
+  ],
+  "environments": [
+    "ios-safari-pwa"
+  ],
+  "evidence": {
+    "observed_at": "2026-11-14",
+    "expires_at": "2027-02-14"
+  },
+  "context": "Illustrative fixture, not a record of a real product decision or observation. Observed while trying to repeat the Android proof on the second target environment.",
+  "decision": "Locking the screen ended capture; the partial take was not finalized by the page.",
+  "rationale": "Recorded so later projects find it before choosing a PWA for background audio.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/recording-limit-ios.json"
+    }
+  ]
+}

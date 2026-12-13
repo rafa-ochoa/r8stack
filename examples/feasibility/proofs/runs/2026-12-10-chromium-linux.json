@@ -1,0 +1,41 @@
+{
+  "browser": "chromium",
+  "browser_version": "158.0.8127.88",
+  "platform": "linux",
+  "lifecycle_reproduced": false,
+  "background_ms": 5000,
+  "visibility_while_background": "visible",
+  "elapsed_ms": 17353,
+  "chunks": 17,
+  "chunks_while_hidden": 0,
+  "chunks_during_freeze": 5,
+  "freeze_ms": 5000,
+  "tracks_after_stop": [
+    "ended"
+  ],
+  "persisted_after_reload": {
+    "chunks": 17,
+    "bytes": 266831,
+    "last_at": 17051.800000000047
+  },
+  "events": [],
+  "chunk_times_ms": [
+    1011,
+    2031,
+    3051,
+    4071,
+    5091,
+    6111,
+    7131,
+    8151,
+    9171,
+    10191,
+    11211,
+    12231,
+    13251,
+    14271,
+    15291,
+    16311,
+    17052
+  ]
+}

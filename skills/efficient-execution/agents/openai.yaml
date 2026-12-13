@@ -1,0 +1,7 @@
+interface:
+  display_name: "Efficient execution"
+  short_description: "Speed up the work without losing evidence"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#79D9F3"
+  default_prompt: "Use $efficient-execution to evaluate this optimization and keep the same checks and evidence."

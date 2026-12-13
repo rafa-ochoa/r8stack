@@ -1,0 +1,26 @@
+{
+  "format": "r8stack-themes/v1",
+  "themes": [
+    {
+      "id": "publication",
+      "title": "What the public repository may contain",
+      "description": "Limits on names, sources and material in the public repository.",
+      "tags": ["publication"],
+      "guardrails": ["video-sources-in-docs", "competitor-names-in-repo", "docs-package-manager-not-pnpm"]
+    },
+    {
+      "id": "guardrails",
+      "title": "Guardrails and their lifecycle",
+      "description": "How checks are proposed, measured, enforced and retired.",
+      "tags": ["guardrails", "architecture"],
+      "guardrails": ["frontend.no-horizontal-overflow", "frontend.no-positive-tabindex", "evidence-not-revision-checked"]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence and proof",
+      "description": "What counts as evidence, and for which revision.",
+      "tags": ["evidence"],
+      "guardrails": ["claimed-proof-not-automated"]
+    }
+  ]
+}

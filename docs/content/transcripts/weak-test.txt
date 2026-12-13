@@ -1,0 +1,42 @@
+# Demo 2: the agent says the cart total is covered by a test.
+$ node --test price.test.mjs
+TAP version 13
+# Subtest: total adds up the cart
+ok 1 - total adds up the cart
+  ---
+  duration_ms: 0.64059
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.080084
+[exit 0]
+
+# r8stack breaks total() on purpose (drop-quantity.patch) and checks whether that test notices.
+$ r8stack proof --config proof.json
+r8stack proof: the cart total counts quantities (working → broken → restored in disposable worktrees)
+working  passed in 0.1s
+working  passed in 0.1s
+broken   passed in 0.1s
+restored passed in 0.1s
+result: missed: the test passed against the broken version, so it does not protect this behavior
+record: <sample>/.r8stack/proof/proof.json
+[exit 1]
+
+# The test is strengthened to cover quantities, then the same proof runs again.
+$ r8stack proof --config proof.json
+r8stack proof: the cart total counts quantities (working → broken → restored in disposable worktrees)
+working  passed in 0.1s
+working  passed in 0.1s
+broken   failed (intended assertion) in 0.1s
+restored passed in 0.1s
+result: caught: the broken version failed at the intended assertion
+record: <sample>/.r8stack/proof/proof.json
+[exit 0]
+

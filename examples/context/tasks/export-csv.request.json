@@ -1,0 +1,30 @@
+{
+  "format": "r8stack-context-request/v1",
+  "task": "PER-0000",
+  "summary": "Add a CSV export of reading history that returns immediately and prepares the file in the background.",
+  "paths": [
+    "src/export/**",
+    "test/export/**"
+  ],
+  "themes": [
+    "guardrails",
+    "testing"
+  ],
+  "private_paths": [
+    ".r8stack/**"
+  ],
+  "max_bytes": 12000,
+  "always": [
+    {
+      "path": "docs/delivery-flow-spec.md",
+      "heading": "Authorization boundary",
+      "why": "agents never merge, deploy or publish without the owner"
+    }
+  ],
+  "sources": {
+    "decisions_dir": "docs/decisions",
+    "registry": "examples/guardrails/invariants.json",
+    "intent": "examples/intent/PER-0000.json",
+    "memory_dir": "examples/context/memory"
+  }
+}

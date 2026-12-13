@@ -1,0 +1,32 @@
+# Demo 1: the agent verified, then kept editing, and says it is done.
+$ r8stack verify
+r8stack verify: 1 check(s) at c0ed291acff0
+[1/1] tests: running
+[1/1] tests: passed in 0.1s
+done in 0.1s
+receipt: <sample>/.r8stack/evidence/receipt.json
+verdict: passed
+[exit 0]
+
+# The agent changes price.mjs after the receipt was written and reports "tests pass".
+$ r8stack assess
+state: stale
+verdict: incomplete
+- receipt is for c0ed291acff0, current revision is 845c57f86910
+[exit 2]
+
+# Re-running verification on the new revision gives a receipt that matches what will be reviewed.
+$ r8stack verify
+r8stack verify: 1 check(s) at 845c57f86910
+[1/1] tests: running
+[1/1] tests: passed in 0.1s
+done in 0.1s
+receipt: <sample>/.r8stack/evidence/receipt.json
+verdict: passed
+[exit 0]
+
+$ r8stack assess
+state: current
+verdict: passed
+[exit 0]
+

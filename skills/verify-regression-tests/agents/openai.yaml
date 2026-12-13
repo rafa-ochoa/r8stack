@@ -1,0 +1,7 @@
+interface:
+  display_name: "Verify regression tests"
+  short_description: "Prove a test fails when its bug comes back"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#92B8FF"
+  default_prompt: "Use $verify-regression-tests to prove that this test catches the bug it protects."

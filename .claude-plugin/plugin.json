@@ -1,0 +1,10 @@
+{
+  "name": "r8stack",
+  "version": "0.2.0",
+  "description": "Seven skills so you know what your coding agent actually checked: build the real user outcome, verify the exact revision, prove tests catch their bugs, and stop before merge or deploy.",
+  "author": { "name": "Rafa Ochoa" },
+  "homepage": "https://github.com/rafa-ochoa/r8stack",
+  "repository": "https://github.com/rafa-ochoa/r8stack",
+  "license": "MIT",
+  "keywords": ["skills", "verification", "code-review", "testing", "guardrails"]
+}

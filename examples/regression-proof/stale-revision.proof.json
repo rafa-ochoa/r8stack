@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "evidence for another revision is stale, also when the caller reports tree state",
+  "test": {
+    "command": ["node", "--test", "test/evidence.test.mjs"],
+    "fixed_paths": ["test/evidence.test.mjs"],
+    "timeout_ms": 60000
+  },
+  "intended_failure": "not ok \\d+ - a receipt from a different commit is outdated and cannot pass",
+  "defect": { "kind": "patch", "patch": "examples/regression-proof/ignore-stale-revision.patch" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

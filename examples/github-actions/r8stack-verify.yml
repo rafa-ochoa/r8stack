@@ -1,0 +1,35 @@
+# Opt-in, advisory r8stack verification for pull requests.
+# Copy to .github/workflows/r8stack-verify.yml and pin the r8stack revision.
+name: r8stack verify
+
+on:
+  pull_request:
+
+# Least privilege: read the code, nothing else. No secrets are used, and
+# pull_request (not pull_request_target) gives fork PRs a read-only token.
+permissions:
+  contents: read
+
+concurrency:
+  group: r8stack-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Verify the PR head commit itself, not GitHub's temporary merge commit,
+          # so the receipt's revision matches the SHA a reviewer sees.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+      # Replace with the full commit SHA of the r8stack revision you reviewed.
+      - uses: rafa-ochoa/r8stack@0000000000000000000000000000000000000000
+        with:
+          fail-on: never

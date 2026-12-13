@@ -1,0 +1,15 @@
+{
+  "format": "r8stack-visual/v1",
+  "feature": "Edit name dialog",
+  "ticket": "PER-0000",
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "mobile", "width": 390, "height": 844, "mobile": true }
+  ],
+  "checkpoints": [
+    { "id": "dialog-closed", "criterion": "AC-1", "url": "file:test/fixtures/frontend/dialog-ok.html", "viewports": ["desktop", "mobile"] },
+    { "id": "dialog-open", "criterion": "AC-2", "url": "file:test/fixtures/frontend/dialog-ok.html", "viewports": ["desktop", "mobile"], "actions": [{ "click": "#open" }] }
+  ],
+  "near_duplicate_threshold": 0.005,
+  "retention": { "max_entries_per_checkpoint": 10, "max_total_bytes": 20000000 }
+}

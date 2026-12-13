@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "environment": "preview",
+  "provider": "example-host",
+  "deployment_id": "dpl_example",
+  "revision": { "url": "https://preview.example.com/version.json", "json_field": "commit" },
+  "checks": [
+    { "id": "home", "url": "https://preview.example.com/", "expect_status": 200 },
+    { "id": "health", "url": "https://preview.example.com/api/health", "expect_status": 200, "contains": "ok" }
+  ],
+  "timeout_ms": 10000
+}

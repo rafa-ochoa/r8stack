@@ -1,0 +1,10 @@
+--- a/examples/regression-proof/frame-forward/forward.mjs
++++ b/examples/regression-proof/frame-forward/forward.mjs
+@@ -4,7 +4,6 @@
+ // seeded exploration found in a pilot product (PER-261).
+ export function installForwarder(win) {
+   win.track = (...event) => {
+-    if (win.parent === win) return false; // not embedded: nothing to forward to
+     return win.parent.track?.(...event) ?? false;
+   };
+   return win.track;

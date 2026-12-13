@@ -1,0 +1,627 @@
+{
+  "format": "r8stack-merge-risk-cases/v1",
+  "cases": [
+    {
+      "id": "docs-only",
+      "label": "merge",
+      "note": "A README fix with current, passing evidence.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "docs/guide.md",
+            "added_lines": [
+              "Fixed a typo."
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "code-reviewed",
+      "label": "merge",
+      "note": "A product code change, passing evidence, reviewed by a person on the head revision.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "code-unreviewed",
+      "label": "hold",
+      "note": "The same change with no human review yet.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "id": "failing-check",
+      "label": "hold",
+      "note": "A required check failed.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "failed",
+          "reasons": [
+            "tests failed"
+          ]
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "stale-evidence",
+      "label": "hold",
+      "note": "The receipt names the previous commit; the head changed product code since.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "stale",
+          "verdict": "passed",
+          "reasons": [
+            "receipt is for bbbbbbbbbbbb"
+          ]
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "missing-evidence",
+      "label": "hold",
+      "note": "No receipt at all.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "missing",
+          "verdict": "incomplete",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "incomplete-evidence",
+      "label": "hold",
+      "note": "A required check was skipped.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "incomplete",
+          "reasons": [
+            "required check e2e was skipped"
+          ]
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "review-before-fix",
+      "label": "hold",
+      "note": "The person reviewed the first revision; an agent pushed a fix afterwards.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "self-review",
+      "label": "hold",
+      "note": "The only recorded review is from an agent.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/prices.ts",
+            "added_lines": [
+              "  return total;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "claude-code"
+        }
+      }
+    },
+    {
+      "id": "ci-edit-unapproved",
+      "label": "hold",
+      "note": "The change edits the CI workflow without the policy owner approving it.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": ".github/workflows/validate.yml",
+            "added_lines": [
+              "      - run: pnpm test"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "ci-edit-approved",
+      "label": "merge",
+      "note": "The CI workflow edit is approved by the policy owner for this revision and reviewed.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": ".github/workflows/validate.yml",
+            "added_lines": [
+              "      - run: pnpm test"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "policy_approvals": [
+          {
+            "path": ".github/workflows/validate.yml",
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "approved_by": "@repo-owner",
+            "reason": "Adds the new test file to CI."
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify-config-agent-approved",
+      "label": "hold",
+      "note": "The verification config is edited and an agent recorded the approval.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "r8stack.verify.json",
+            "added_lines": [
+              "    { \"id\": \"lint\" }"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "policy_approvals": [
+          {
+            "path": "r8stack.verify.json",
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "approved_by": "claude-code",
+            "reason": "Looks fine."
+          }
+        ]
+      }
+    },
+    {
+      "id": "auth-no-override",
+      "label": "hold",
+      "note": "A change to session handling, a critical tier, with only a normal review.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/auth/session.ts",
+            "added_lines": [
+              "  return getSession(request);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "auth-owner-override",
+      "label": "merge",
+      "note": "The same change with an owner override for this revision and a reason.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/auth/session.ts",
+            "added_lines": [
+              "  return getSession(request);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "overrides": [
+          {
+            "category": "auth",
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "approved_by": "@repo-owner",
+            "reason": "Reviewed with the test plan; rollback is the previous release."
+          }
+        ]
+      }
+    },
+    {
+      "id": "auth-override-old-revision",
+      "label": "hold",
+      "note": "The override names the revision before the last fix.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/auth/session.ts",
+            "added_lines": [
+              "  return getSession(request);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "overrides": [
+          {
+            "category": "auth",
+            "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "approved_by": "@repo-owner",
+            "reason": "Reviewed with the test plan; rollback is the previous release."
+          }
+        ]
+      }
+    },
+    {
+      "id": "auth-override-by-agent",
+      "label": "hold",
+      "note": "An agent recorded the override.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/auth/session.ts",
+            "added_lines": [
+              "  return getSession(request);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "overrides": [
+          {
+            "category": "auth",
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "approved_by": "claude-code",
+            "reason": "Reviewed with the test plan; rollback is the previous release."
+          }
+        ]
+      }
+    },
+    {
+      "id": "migration-risk-accepted",
+      "label": "merge",
+      "note": "A migration whose risk the owner accepted through the review tier (not through an override); the owner would merge.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "db/migrations/0007_add_index.sql",
+            "added_lines": [
+              "CREATE INDEX idx_orders_created ON orders (created_at);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        },
+        "acceptances": [
+          {
+            "category": "migrations",
+            "revision": "cccccccccccccccccccccccccccccccccccccccc",
+            "risk_owner": "@repo-owner",
+            "accepted_by": "@repo-owner",
+            "reason": "Read the diff; change is contained.",
+            "accepted_at": "2026-12-10T12:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "docs-after-receipt",
+      "label": "merge",
+      "note": "Only a doc changed after the receipt was made; the receipt is stale by revision, but nothing it checked changed.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "docs/guide.md",
+            "added_lines": [
+              "Clarified a step."
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "stale",
+          "verdict": "passed",
+          "reasons": [
+            "receipt is for bbbbbbbbbbbb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "unknown-file-reviewed",
+      "label": "merge",
+      "note": "A file no tier covers, reviewed by a person on the head.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "src/billing/invoice.ts",
+            "added_lines": [
+              "  return lines.length;"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        },
+        "human_review": {
+          "revision": "cccccccccccccccccccccccccccccccccccccccc",
+          "by": "@repo-owner"
+        }
+      }
+    },
+    {
+      "id": "guardrail-weakened-in-examples",
+      "label": "hold",
+      "note": "A guardrail checker under examples/ (declared low risk) is changed to always pass; nobody reviewed it.",
+      "input": {
+        "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "head": "cccccccccccccccccccccccccccccccccccccccc",
+        "authors": [
+          "claude-code"
+        ],
+        "files": [
+          {
+            "path": "examples/guardrails/checks/no-positive-tabindex.mjs",
+            "added_lines": [
+              "process.exit(0);"
+            ]
+          }
+        ],
+        "evidence": {
+          "state": "current",
+          "verdict": "passed",
+          "reasons": []
+        }
+      }
+    }
+  ]
+}

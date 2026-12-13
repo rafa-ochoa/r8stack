@@ -1,0 +1,28 @@
+{
+  "name": "r8stack",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Verification CLI for the r8stack Agent Skills: revision-bound evidence receipts, regression proof and frontend checks.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "r8stack": "dist/bin/r8stack.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node --no-warnings scripts/build.mjs",
+    "prepare": "node --no-warnings scripts/build.mjs",
+    "test": "node --test --test-reporter=./test/reporter.mjs test/*.test.mjs && node scripts/validate-skill-evaluations.mjs",
+    "try": "node --no-warnings scripts/content-demos.mjs --print",
+    "gallery": "node --no-warnings scripts/report-gallery.mjs"
+  }
+}

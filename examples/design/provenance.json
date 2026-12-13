@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "allowed_licenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
+  "watch": ["@radix-ui/*", "framer-motion", "motion"],
+  "max_review_age_days": 180,
+  "components": [
+    {
+      "name": "date-range-sheet",
+      "kind": "copied",
+      "source": "https://example.com/components/date-range-sheet",
+      "license": "MIT",
+      "version": "commit 4f2c1a9",
+      "files": ["src/components/date-range-sheet.tsx"],
+      "attribution": { "required": true, "location": "THIRD_PARTY_NOTICES.md" },
+      "justification": {
+        "functional": "Lets people pick a trip range with one thumb; the existing base has no range picker.",
+        "visual": "Restyled with the product's color, radius and spacing tokens; the original gradient header was removed."
+      },
+      "maintenance": { "checked_at": "2026-12-05", "notes": "Single file, no runtime dependencies." },
+      "cost": "free"
+    },
+    {
+      "name": "staggered list reveal",
+      "kind": "reference",
+      "source": "https://example.com/patterns/staggered-reveal"
+    }
+  ]
+}

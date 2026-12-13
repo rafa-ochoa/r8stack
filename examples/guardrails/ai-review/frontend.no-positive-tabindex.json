@@ -1,0 +1,32 @@
+[
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/violation-markup.html",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/violation-jsx-string.tsx",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/clean-default-order.tsx",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/clean-comment-mentions-rule.tsx",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/violation-jsx-number.tsx",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/no-positive-tabindex/clean-markup.html",
+  "flagged": false,
+  "tokens": 2053
+ }
+]

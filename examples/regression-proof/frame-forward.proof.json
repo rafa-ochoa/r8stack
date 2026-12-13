@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "a page opened outside its frame does not forward events to itself",
+  "test": {
+    "command": ["node", "--test", "examples/regression-proof/frame-forward/forward.test.mjs"],
+    "fixed_paths": ["examples/regression-proof/frame-forward/forward.test.mjs"],
+    "timeout_ms": 60000
+  },
+  "intended_failure": "Maximum call stack size exceeded",
+  "defect": { "kind": "patch", "patch": "examples/regression-proof/frame-forward/self-forward.patch" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

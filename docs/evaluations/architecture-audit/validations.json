@@ -1,0 +1,10 @@
+{
+  "validations": [
+    {
+      "card": "cycle:src/frontend-check.ts",
+      "test": "apply frontend-types.patch in a throwaway copy; run r8stack architecture, tsc --noEmit --strict, and the tests of every module in the loop",
+      "status": "validated",
+      "evidence": "2026-12-10, on 7c3b04c: the audit reports no cycle; tsc strict is clean; frontend-check, visual-history, demo, fidelity, dashboard, receipt-summary and shadow-mode tests pass 71/71 with 0 skipped (real Chromium). test/architecture-audit.test.mjs re-applies the patch to a temporary copy and checks the cycle is gone. The patch is not applied to the code base: it is the owner's choice."
+    }
+  ]
+}

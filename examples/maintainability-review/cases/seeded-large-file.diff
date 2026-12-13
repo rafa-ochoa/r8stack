@@ -1,0 +1,37 @@
+diff --git a/src/constants.ts b/src/constants.ts
+--- a/src/constants.ts
++++ b/src/constants.ts
+@@ -988,3 +988,33 @@
+ export const value987 = 987;
+ export const value988 = 988;
+ export const value989 = 989;
++export const extra0 = 0;
++export const extra1 = 1;
++export const extra2 = 2;
++export const extra3 = 3;
++export const extra4 = 4;
++export const extra5 = 5;
++export const extra6 = 6;
++export const extra7 = 7;
++export const extra8 = 8;
++export const extra9 = 9;
++export const extra10 = 10;
++export const extra11 = 11;
++export const extra12 = 12;
++export const extra13 = 13;
++export const extra14 = 14;
++export const extra15 = 15;
++export const extra16 = 16;
++export const extra17 = 17;
++export const extra18 = 18;
++export const extra19 = 19;
++export const extra20 = 20;
++export const extra21 = 21;
++export const extra22 = 22;
++export const extra23 = 23;
++export const extra24 = 24;
++export const extra25 = 25;
++export const extra26 = 26;
++export const extra27 = 27;
++export const extra28 = 28;
++export const extra29 = 29;

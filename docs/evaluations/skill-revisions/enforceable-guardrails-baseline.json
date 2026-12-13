@@ -1,0 +1,132 @@
+{
+  "revision": "579f22f6f6caebc55d8c3b2a9c259f4b6cb87f97",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "met"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "met"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "met"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "met"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "met"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "met"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "met"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "met"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "met"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 706" role="img" aria-labelledby="title desc">
+<title id="title">Choose a skill</title><desc id="desc">Build and verify first. Select additional skills for a specific task.</desc>
+<rect width="800" height="706" fill="#0D1117"/>
+<g transform="translate(32 22) scale(1.03125)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#F1F3F7" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#F1F3F7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="118" y="76" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="56" fill="#F1F3F7" text-anchor="start">Choose a skill</text>
+<text x="764" y="71" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="24" fill="#B9C5D3" text-anchor="end">r8stack</text>
+<path d="M36 105H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 120) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#BFA6FF" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#BFA6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="156" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">judgment-led-delivery</text>
+<text x="764" y="156" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#BFA6FF" text-anchor="end">Build the change</text>
+<path d="M36 190H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 205) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#66DFC3" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#66DFC3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="241" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">verified-delivery</text>
+<text x="764" y="241" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#66DFC3" text-anchor="end">Verify the diff</text>
+<path d="M36 275H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 290) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#92B8FF" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#92B8FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="326" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">verify-regression-tests</text>
+<text x="764" y="326" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#92B8FF" text-anchor="end">Prove a test</text>
+<path d="M36 360H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 375) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#FFC084" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#FFC084" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="411" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">enforceable-guardrails</text>
+<text x="764" y="411" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#FFC084" text-anchor="end">Enforce a rule</text>
+<path d="M36 445H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 460) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#79D9F3" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#79D9F3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="496" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">efficient-execution</text>
+<text x="764" y="496" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#79D9F3" text-anchor="end">Evaluate a shortcut</text>
+<path d="M36 530H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 545) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#FFAAD3" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#FFAAD3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="581" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">skill-engineering</text>
+<text x="764" y="581" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#FFAAD3" text-anchor="end">Improve a skill</text>
+<path d="M36 615H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(30 630) scale(0.84375)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#B7B4FF" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#B7B4FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="94" y="666" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">delivery-flow</text>
+<text x="764" y="666" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="27" fill="#B7B4FF" text-anchor="end">Route a handoff</text>
+</svg>

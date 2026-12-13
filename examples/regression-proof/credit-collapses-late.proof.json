@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "a map credit control must not change size after load under reduced motion",
+  "test": {
+    "command": ["node", "--test", "--test-name-pattern=compact from the first paint", "test/frontend-regressions.test.mjs"],
+    "fixed_paths": ["test/frontend-regressions.test.mjs", "src/frontend-check.ts", "src/frontend-explore.ts"],
+    "timeout_ms": 120000
+  },
+  "intended_failure": "not ok \\d+ - regression: a credit control that is compact from the first paint does not shift",
+  "defect": { "kind": "patch", "patch": "examples/regression-proof/credit-collapses-late.patch" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

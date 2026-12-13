@@ -1,0 +1,35 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "status": "approved",
+  "uncertainty": "none known",
+  "approval": {
+    "by": "Example Owner",
+    "at": "2026-11-15"
+  },
+  "alternatives": [],
+  "project": "recording-app-example",
+  "record": "exception",
+  "title": "Ship recording on Android only until an iOS proof exists",
+  "decided_at": "2026-11-15",
+  "scope": "project-specific",
+  "themes": [
+    "lifecycle"
+  ],
+  "expires_at": "2026-12-31",
+  "capabilities": [
+    "recording-lifecycle"
+  ],
+  "environments": [
+    "android-chrome-pwa"
+  ],
+  "context": "Illustrative fixture, not a record of a real product decision or observation. Production work on recording was blocked for iOS by the limitation above.",
+  "decision": "Recording ships on Android only, with iOS showing upload instead, until a proof exists or the exception expires.",
+  "rationale": "Unblocks the proven environment without labeling the unproven one as proven.",
+  "sources": [
+    {
+      "kind": "doc",
+      "ref": "examples/learning/recording-exception.json"
+    }
+  ]
+}

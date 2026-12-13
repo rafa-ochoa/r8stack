@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture: demo with an unstable value</title><style>body{font:16px system-ui;margin:0;padding:16px}</style></head>
+<body><main><h1>Order board</h1><p>Order id <span id="order"></span></p></main>
+<script>// crypto.getRandomValues is not seeded by the demo and never repeats, unlike a timer that can tick the same under load.
+document.getElementById('order').textContent = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16)).join('-');</script></body></html>

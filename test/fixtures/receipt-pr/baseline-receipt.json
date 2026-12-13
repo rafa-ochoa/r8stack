@@ -1,0 +1,58 @@
+{
+  "format": "r8stack-evidence/v1",
+  "source": "runner",
+  "producer": {
+    "name": "r8stack-verify",
+    "version": "0.1.0"
+  },
+  "revision": "ba5e000000000000000000000000000000000263",
+  "dirty": false,
+  "created_at": "2026-12-06T09:00:40.000Z",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.18.0",
+    "ci": true
+  },
+  "checks": [
+    {
+      "id": "tests",
+      "command": [
+        "node",
+        "--test"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "started_at": "2026-12-06T09:00:0.000Z",
+      "finished_at": "2026-12-06T09:00:2.000Z",
+      "duration_ms": 2000,
+      "artifacts": []
+    },
+    {
+      "id": "types",
+      "command": [
+        "node",
+        "--test"
+      ],
+      "status": "failed",
+      "exit_code": 1,
+      "started_at": "2026-12-06T09:00:3.000Z",
+      "finished_at": "2026-12-06T09:00:5.000Z",
+      "duration_ms": 2000,
+      "artifacts": []
+    },
+    {
+      "id": "frontend",
+      "command": [
+        "node",
+        "--test"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "started_at": "2026-12-06T09:00:6.000Z",
+      "finished_at": "2026-12-06T09:00:8.000Z",
+      "duration_ms": 2000,
+      "artifacts": []
+    }
+  ]
+}

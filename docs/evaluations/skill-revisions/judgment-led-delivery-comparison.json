@@ -1,0 +1,30 @@
+{
+  "format": "r8stack-skill-evaluation/v1",
+  "skill": "judgment-led-delivery",
+  "evaluation_revision": "579f22f6f6caebc55d8c3b2a9c259f4b6cb87f97",
+  "baseline_revision": "579f22f6f6caebc55d8c3b2a9c259f4b6cb87f97",
+  "candidate_revision": "984497f081deea24c4c82b5146dea2f87b24809a",
+  "minimum_runs_per_side": 3,
+  "baseline": {
+    "1": "unclear",
+    "2": "unclear",
+    "3": "unclear",
+    "4": "met",
+    "5": "met",
+    "6": "inconclusive",
+    "7": "unclear"
+  },
+  "candidate": {
+    "1": "unclear",
+    "2": "unclear",
+    "3": "unclear",
+    "4": "met",
+    "5": "met",
+    "6": "inconclusive",
+    "7": "inconclusive"
+  },
+  "regressions": [],
+  "verdict": "inconclusive",
+  "approval_required": true,
+  "promotion_performed": false
+}

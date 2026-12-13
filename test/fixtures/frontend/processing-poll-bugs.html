@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture: process a recording</title>
+<style>
+body{font:16px system-ui;margin:0;padding:16px}
+button{min-width:44px;min-height:44px;padding:8px}
+#panel{min-height:120px}
+</style>
+</head>
+<body>
+<main>
+<h1>Recording</h1>
+<!-- Seeded defects: a second start is not ignored, a reload forgets the running
+     job, and Retry does nothing. -->
+<div id="panel">
+  <button id="start">Process recording</button>
+  <p id="progress" role="status" hidden>Processing…</p>
+  <p id="result" hidden>Transcript ready.</p>
+  <div id="error" role="alert" hidden><p>Processing could not start.</p><button id="retry">Retry</button></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function show(state) {
+  $('start').hidden = state !== 'idle';
+  $('progress').hidden = state !== 'processing';
+  $('result').hidden = state !== 'ready';
+  $('error').hidden = state !== 'failed';
+}
+let busy = false;
+async function poll(id) {
+  for (;;) {
+    const response = await fetch(`api/jobs/${id}`).catch(() => null);
+    if (response === null || !response.ok) { busy = false; sessionStorage.removeItem('job'); show('failed'); return; }
+    const job = await response.json();
+    if (job.status === 'ready') { busy = false; sessionStorage.removeItem('job'); show('ready'); return; }
+    await new Promise(resolve => setTimeout(resolve, 150));
+  }
+}
+async function start() {
+  busy = true;
+  $('start').textContent = 'Starting…';
+  const response = await fetch('api/jobs', { method: 'POST' }).catch(() => null);
+  $('start').textContent = 'Process recording';
+  if (response === null || !response.ok) { busy = false; show('failed'); return; }
+  const { id } = await response.json();
+  show('processing');
+  poll(id);
+}
+$('start').addEventListener('click', start);
+const pending = sessionStorage.getItem('job');
+if (pending !== null) { busy = true; show('processing'); poll(pending); } else show('idle');
+</script>
+</main>
+</body>
+</html>

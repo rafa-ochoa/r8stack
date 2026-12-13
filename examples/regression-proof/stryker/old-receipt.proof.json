@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "evidence older than the allowed age is stale (Stryker mutant 401: age check skipped)",
+  "test": {
+    "command": ["node", "--test", "test/evidence.test.mjs"],
+    "fixed_paths": ["test/evidence.test.mjs"],
+    "timeout_ms": 60000
+  },
+  "intended_failure": "not ok \\d+ - a receipt older than the maximum age is outdated",
+  "defect": { "kind": "stryker", "report": "examples/regression-proof/stryker/evidence-mutation.json", "mutant": "401" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

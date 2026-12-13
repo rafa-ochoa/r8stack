@@ -1,0 +1,30 @@
+# Demo 3: the agent added a promo banner and says the checkout page looks fine.
+$ r8stack frontend --config frontend.json
+skipped axe: axe-core is not installed
+skipped explore: no explore seed configured
+skipped properties: no property seed configured
+skipped statecharts: no statechart configured
+skipped lighthouse: not configured
+skipped design-token: no design tokens declared
+skipped composition: composition review not enabled
+skipped motion: motion not configured; the base checks only see reduced motion
+FAIL checkout@desktop layout-shift: cumulative layout shift 0.016 exceeds 0.01
+FAIL checkout@mobile layout-shift: cumulative layout shift 0.021 exceeds 0.01
+verdict: failed (2 deterministic, 0 for human review)
+report: <sample>/.r8stack/frontend/frontend-report.json
+[exit 1]
+
+# The fix reserves the banner's space before it arrives.
+$ r8stack frontend --config frontend.json
+skipped axe: axe-core is not installed
+skipped explore: no explore seed configured
+skipped properties: no property seed configured
+skipped statecharts: no statechart configured
+skipped lighthouse: not configured
+skipped design-token: no design tokens declared
+skipped composition: composition review not enabled
+skipped motion: motion not configured; the base checks only see reduced motion
+verdict: passed (0 deterministic, 0 for human review)
+report: <sample>/.r8stack/frontend/frontend-report.json
+[exit 0]
+

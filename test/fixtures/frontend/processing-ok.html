@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title><style>body{font:16px system-ui;margin:0;padding:16px}button{display:inline-block;min-width:44px;min-height:44px;padding:8px}[hidden]{display:none}</style></head><body><main><h1>Recording</h1><button id="start">Process recording</button><section id="progress" hidden><p>Processing…</p><button id="sim-done">Simulate: backend done</button> <button id="sim-fail">Simulate: backend error</button></section><section id="error" hidden><p>Processing failed.</p><button id="retry">Try again</button></section><section id="result" hidden><p>Transcript ready.</p></section><script>
+// Sanitized processing flow: idle -> processing -> ready | failed -> retry.
+// The "Simulate" buttons stand in for the backend. A job in progress survives a
+// reload (state in the URL hash), Escape does not cancel it, and a double click
+// on "Try again" starts one job, not two.
+const show = state => {
+  for (const [id, s] of [['start','idle'],['progress','processing'],['error','failed'],['result','ready']]) document.getElementById(id).hidden = s !== state;
+  if (state === 'processing') location.hash = 'processing'; else history.replaceState(null, '', location.pathname);
+};
+let jobs = 0;
+document.getElementById('start').addEventListener('click', () => { jobs += 1; show('processing'); });
+document.getElementById('sim-done').addEventListener('click', () => show('ready'));
+document.getElementById('sim-fail').addEventListener('click', () => show('failed'));
+document.getElementById('retry').addEventListener('click', event => { if (event.currentTarget.dataset.busy) return; event.currentTarget.dataset.busy = '1'; jobs += 1; show('processing'); setTimeout(() => delete event.currentTarget?.dataset.busy, 0); });
+show(location.hash === '#processing' ? 'processing' : 'idle');
+</script></main></body></html>

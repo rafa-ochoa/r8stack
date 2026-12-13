@@ -1,0 +1,12 @@
+{
+  "acceptances": [
+    {
+      "category": "migrations",
+      "revision": "0123456789abcdef0123456789abcdef01234567",
+      "risk_owner": "@repo-owner",
+      "accepted_by": "@repo-owner",
+      "reason": "Adds a nullable column only; backfill runs separately and was restored from a backup in a disposable database first.",
+      "accepted_at": "2026-12-06T00:00:00Z"
+    }
+  ]
+}

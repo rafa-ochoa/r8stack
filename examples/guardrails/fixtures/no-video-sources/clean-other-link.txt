@@ -1,0 +1,1 @@
+Built from the [Agent Skills specification](https://agentskills.io/specification).

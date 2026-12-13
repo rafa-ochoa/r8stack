@@ -1,0 +1,32 @@
+[
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-line.js",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-named-rule.js",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-no-directive.js",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-next-line.js",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/clean-prose.js",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/blanket-lint-disable/violation-file-wide.js",
+  "flagged": true,
+  "tokens": 2053
+ }
+]

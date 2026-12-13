@@ -1,0 +1,10 @@
+{
+  "format": "r8stack-requirements/v1",
+  "ticket": "PER-0003",
+  "intent": "Fix the typo in the empty-state message of the notes list.",
+  "change": { "kind": "trivial", "rationale": "One string in one component; no behaviour, data, platform or architecture changes, and the existing snapshot test covers it." },
+  "inspected": [ { "path": "src/notes/empty-state.tsx", "finding": "The string is hard-coded in one place; no translations." } ],
+  "journeys": [],
+  "capabilities": [],
+  "questions": []
+}

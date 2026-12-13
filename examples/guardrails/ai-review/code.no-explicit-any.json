@@ -1,0 +1,32 @@
+[
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-cast.ts",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-parameter.ts",
+  "flagged": true,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-comment-mentions-any.ts",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-string-literal.ts",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/clean-unknown-parsed.ts",
+  "flagged": false,
+  "tokens": 2053
+ },
+ {
+  "path": "examples/guardrails/fixtures/oxlint/no-explicit-any/violation-generic.ts",
+  "flagged": true,
+  "tokens": 2053
+ }
+]

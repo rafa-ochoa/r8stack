@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sample shop: checkout</title>
+<style>body{margin:0;padding:16px;font:16px/1.5 system-ui}#promo{background:#eef;padding:16px}button{min-height:44px;padding:8px 16px}</style></head>
+<body><main><div id="promo-slot"></div><h1>Checkout</h1><p>Two items, 7 euros.</p><button id="pay">Pay</button></main>
+<script>setTimeout(() => { const promo = document.createElement('p'); promo.id = 'promo'; promo.textContent = 'Free shipping on your next order.'; document.getElementById('promo-slot').append(promo); }, 300);</script></body></html>

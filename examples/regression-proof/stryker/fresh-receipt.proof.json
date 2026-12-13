@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "a receipt within the allowed age stays current (Stryker mutant 404: age computed with + instead of -)",
+  "test": {
+    "command": ["node", "--test", "test/evidence.test.mjs"],
+    "fixed_paths": ["test/evidence.test.mjs"],
+    "timeout_ms": 60000
+  },
+  "intended_failure": "not ok \\d+ - a receipt younger than the maximum age still counts",
+  "defect": { "kind": "stryker", "report": "examples/regression-proof/stryker/evidence-mutation.json", "mutant": "404" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

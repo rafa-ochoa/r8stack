@@ -1,0 +1,18 @@
+--- a/test/fixtures/frontend/reduced-motion-collapse-fixed.html	2026-12-11 22:01:44.783801067 +0000
++++ b/test/fixtures/frontend/reduced-motion-collapse-fixed.html	2026-12-11 22:01:44.785372007 +0000
+@@ -16,12 +16,14 @@
+ <main>
+ <h1>Plan</h1>
+ <div id="map" role="region" aria-label="Map">
+-  <div id="credit" class="credit compact"><span class="text">Map data © contributors</span><button aria-label="Map credits">i</button></div>
++  <div id="credit" class="credit"><span class="text">Map data © contributors</span><button aria-label="Map credits">i</button></div>
+ </div>
+ <script>
+ // The credit control starts compact on every device and motion setting, so it
+ // never changes size after the first paint.
+ const credit = document.getElementById('credit');
++if (!matchMedia('(prefers-reduced-motion: reduce)').matches) credit.classList.add('compact');
++else setTimeout(() => credit.classList.add('compact'), 300);
+ credit.querySelector('button').addEventListener('click', () => credit.classList.toggle('compact'));
+ </script>
+ </main>

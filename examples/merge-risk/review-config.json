@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "agents": ["claude*", "codex*", "*[bot]", "*-agent"],
+  "low_risk": ["docs/**", "**/*.md", "test/fixtures/**", "examples/**"],
+  "unknown_owner": "@repo-owner",
+  "triggers": [
+    { "category": "auth", "owner": "@security-owner", "paths": ["**/auth/**", "**/*session*"], "content": ["\\b(authorize|getSession|verifyToken)\\b"] },
+    { "category": "payments", "owner": "@billing-owner", "paths": ["**/billing/**", "**/payments/**", "**/*checkout*"] },
+    { "category": "privacy", "owner": "@privacy-owner", "paths": ["**/analytics/**"], "content": ["\\b(email|phone|ip_address)\\b"] },
+    { "category": "security", "owner": "@security-owner", "paths": [".github/workflows/**", "package.json", "pnpm-lock.yaml"] },
+    { "category": "migrations", "owner": "@data-owner", "paths": ["**/migrations/**", "**/*.sql"], "content": ["\\b(DROP|ALTER TABLE|DELETE FROM)\\b"] },
+    { "category": "concurrency", "owner": "@repo-owner", "paths": ["**/workers/**", "**/*queue*"], "content": ["\\b(Mutex|Promise\\.race|setInterval|retry)\\b"] },
+    { "category": "architecture", "owner": "@repo-owner", "paths": ["packages/ui/**", "src/index.*", "tsconfig*.json"] },
+    { "category": "app", "owner": "@repo-owner", "paths": ["src/app/**", "src/lib/**"] }
+  ]
+}

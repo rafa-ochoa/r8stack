@@ -1,0 +1,114 @@
+{
+  "revision": "984497f081deea24c4c82b5146dea2f87b24809a",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "met"
+        },
+        {
+          "id": 5,
+          "outcome": "met"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "met"
+        },
+        {
+          "id": 5,
+          "outcome": "met"
+        },
+        {
+          "id": 6,
+          "outcome": "met"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 4,
+          "outcome": "met"
+        },
+        {
+          "id": 5,
+          "outcome": "met"
+        },
+        {
+          "id": 6,
+          "outcome": "met"
+        },
+        {
+          "id": 7,
+          "outcome": "met"
+        }
+      ]
+    }
+  ]
+}

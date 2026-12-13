@@ -1,0 +1,10 @@
+{
+  "format": "r8stack-doc-pilot/v1",
+  "started_at": "YYYY-MM-DD",
+  "baseline": [
+    { "project": "Mempo", "weeks": 2, "decisions_documented": 0, "manual_minutes": 0, "review_minutes": 0, "actionable_findings": 0, "false_positives": 0, "missed_defects": 0 },
+    { "project": "Flama", "weeks": 2, "decisions_documented": 0, "manual_minutes": 0, "review_minutes": 0, "actionable_findings": 0, "false_positives": 0, "missed_defects": 0 },
+    { "project": "Alineo", "weeks": 2, "decisions_documented": 0, "manual_minutes": 0, "review_minutes": 0, "actionable_findings": 0, "false_positives": 0, "missed_defects": 0 }
+  ],
+  "snapshots": []
+}

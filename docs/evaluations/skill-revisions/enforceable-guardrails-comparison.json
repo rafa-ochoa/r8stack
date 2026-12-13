@@ -1,0 +1,32 @@
+{
+  "format": "r8stack-skill-evaluation/v1",
+  "skill": "enforceable-guardrails",
+  "evaluation_revision": "579f22f6f6caebc55d8c3b2a9c259f4b6cb87f97",
+  "baseline_revision": "579f22f6f6caebc55d8c3b2a9c259f4b6cb87f97",
+  "candidate_revision": "c9fa03c17155f6754c5c3fc98b7ba2940e9232c8",
+  "minimum_runs_per_side": 3,
+  "baseline": {
+    "1": "unclear",
+    "2": "met",
+    "3": "unclear",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "met",
+    "7": "unclear",
+    "8": "met"
+  },
+  "candidate": {
+    "1": "unclear",
+    "2": "met",
+    "3": "unclear",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "met",
+    "7": "unclear",
+    "8": "met"
+  },
+  "regressions": [],
+  "verdict": "human-review-required",
+  "approval_required": true,
+  "promotion_performed": false
+}

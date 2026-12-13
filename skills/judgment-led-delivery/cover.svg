@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+<title id="title">A filter that survives reload</title><desc id="desc">Clear resets the list and the URL.</desc>
+<rect width="800" height="450" fill="#0D1117"/>
+<g transform="translate(35 10) scale(0.78125)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#BFA6FF" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#BFA6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="99" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#BFA6FF" text-anchor="start">Judgment-led delivery</text>
+<text x="764" y="48" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" fill="#B9C5D3" text-anchor="end">r8stack</text>
+<path d="M36 69H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="132" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="52" fill="#F1F3F7" text-anchor="start">A filter that survives reload</text>
+<path d="M46 184H130 C238 184 276 280 400 280S562 184 670 184H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 192H130 C238 192 276 272 400 272S562 192 670 192H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 200H130 C238 200 276 264 400 264S562 200 670 200H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 208H130 C238 208 276 256 400 256S562 208 670 208H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 216H130 C238 216 276 248 400 248S562 216 670 216H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 224H130 C238 224 276 240 400 240S562 224 670 224H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 232H130 C238 232 276 232 400 232S562 232 670 232H754" fill="none" stroke="#BFA6FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 240H130 C238 240 276 224 400 224S562 240 670 240H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 248H130 C238 248 276 216 400 216S562 248 670 248H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 256H130 C238 256 276 208 400 208S562 256 670 256H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 264H130 C238 264 276 200 400 200S562 264 670 264H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 272H130 C238 272 276 192 400 192S562 272 670 272H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 280H130 C238 280 276 184 400 184S562 280 670 280H754" fill="none" stroke="#9186B5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="232" r="23" stroke="#BFA6FF" stroke-width="2" fill="#BFA6FF"/>
+<path d="M130 232m-10 0 7 7 14-15" fill="none" stroke="#0D1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400" cy="232" r="23" stroke="#BFA6FF" stroke-width="2" fill="#BFA6FF"/>
+<path d="M400 232m-10 0 7 7 14-15" fill="none" stroke="#0D1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="670" cy="232" r="23" stroke="#BFA6FF" stroke-width="2" fill="#BFA6FF"/>
+<path d="M670 232m-10 0 7 7 14-15" fill="none" stroke="#0D1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Select Open</text>
+<text x="400" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Reload</text>
+<text x="670" y="336" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="middle">Back</text>
+<path d="M36 366H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="414" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="29" fill="#F1F3F7" text-anchor="start">Clear resets the list and the URL.</text>
+</svg>

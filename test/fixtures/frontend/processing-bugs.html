@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture</title><style>body{font:16px system-ui;margin:0;padding:16px}button{display:inline-block;min-width:44px;min-height:44px;padding:8px}[hidden]{display:none}</style></head><body><main><h1>Recording</h1><button id="start">Process recording</button><section id="progress" hidden><p>Processing…</p><button id="sim-done">Simulate: backend done</button> <button id="sim-fail">Simulate: backend error</button></section><section id="error" hidden><p>Processing failed.</p><button id="retry">Try again</button></section><section id="result" hidden><p>Transcript ready.</p></section><script>
+// Same flow with three planted defects: a reload during processing loses the
+// job, Escape cancels it, and "Try again" toggles, so a double click lands
+// back in the error state.
+let state = 'idle';
+const show = next => { state = next; for (const [id, s] of [['start','idle'],['progress','processing'],['error','failed'],['result','ready']]) document.getElementById(id).hidden = s !== state; if (state === 'failed') document.getElementById('error').hidden = false; };
+document.getElementById('start').addEventListener('click', () => show('processing'));
+document.getElementById('sim-done').addEventListener('click', () => show('ready'));
+document.getElementById('sim-fail').addEventListener('click', () => show('failed'));
+document.getElementById('retry').addEventListener('click', () => { show(state === 'failed' ? 'processing' : 'failed'); document.getElementById('error').hidden = false; });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && state === 'processing') show('idle'); });
+show('idle');
+</script></main></body></html>

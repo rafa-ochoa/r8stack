@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+<title id="title">Does the revision help?</title><desc id="desc">A new false alarm can outweigh a better hit.</desc>
+<rect width="800" height="450" fill="#0D1117"/>
+<g transform="translate(35 10) scale(0.78125)"><rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#FFAAD3" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#FFAAD3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="99" y="45" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="26" fill="#FFAAD3" text-anchor="start">Skill engineering</text>
+<text x="764" y="48" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" fill="#B9C5D3" text-anchor="end">r8stack</text>
+<path d="M36 69H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="132" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="52" fill="#F1F3F7" text-anchor="start">Does the revision help?</text>
+<path d="M228 172 C350 172 448 257 570 257" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 257 C350 257 448 172 570 172" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 177 C350 177 448 262 570 262" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 262 C350 262 448 177 570 177" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 182 C350 182 448 267 570 267" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 267 C350 267 448 182 570 182" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 187 C350 187 448 272 570 272" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 272 C350 272 448 187 570 187" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 192 C350 192 448 277 570 277" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 277 C350 277 448 192 570 192" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 197 C350 197 448 282 570 282" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 282 C350 282 448 197 570 197" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 202 C350 202 448 287 570 287" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 287 C350 287 448 202 570 202" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 207 C350 207 448 292 570 292" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 292 C350 292 448 207 570 207" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 212 C350 212 448 297 570 297" fill="none" stroke="#FF987F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M228 297 C350 297 448 212 570 212" fill="none" stroke="#FFAAD3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="570" cy="192" r="23" stroke="#FFAAD3" stroke-width="2" fill="#FFAAD3"/>
+<path d="M570 192m-10 0 7 7 14-15" fill="none" stroke="#0D1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="570" cy="277" r="23" stroke="#FF987F" stroke-width="2" fill="#0D1117"/>
+<path d="M570 277m-7-7 14 14m0-14-14 14" fill="none" stroke="#FF987F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="202" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Copy edit</text>
+<text x="48" y="287" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Stale CI</text>
+<text x="612" y="202" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Caught</text>
+<text x="612" y="287" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="28" fill="#F1F3F7" text-anchor="start">Misrouted</text>
+<path d="M36 366H764" fill="none" stroke="#36414F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="414" font-family="Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="29" fill="#F1F3F7" text-anchor="start">A new false alarm can outweigh a better hit.</text>
+</svg>

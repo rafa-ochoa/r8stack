@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "mobile", "width": 390, "height": 844, "mobile": true }
+  ],
+  "pages": [{ "id": "checkout", "url": "file:checkout.html" }],
+  "layout_shift_threshold": 0.01
+}

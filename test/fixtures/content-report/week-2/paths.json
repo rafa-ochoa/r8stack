@@ -1,0 +1,14 @@
+[
+ {
+  "path": "/example/r8stack",
+  "title": "r8stack",
+  "count": 30,
+  "uniques": 12
+ },
+ {
+  "path": "/example/r8stack/blob/main/docs/content/transcripts/weak-test.txt",
+  "title": "weak-test.txt",
+  "count": 8,
+  "uniques": 5
+ }
+]

@@ -1,0 +1,47 @@
+{
+  "feature": "Example account recovery change",
+  "revision": "816b68e789abcdef0123456789abcdef01234567",
+  "risk": "high",
+  "flows": [
+    {
+      "id": "recover-account",
+      "outcome": "An account owner can request a recovery link without exposing whether an account exists.",
+      "criticality": "high",
+      "verification": [
+        {
+          "kind": "test",
+          "command": "pnpm test -- account-recovery",
+          "status": "passed"
+        },
+        {
+          "kind": "screenshot",
+          "path": "artifacts/account-recovery-request.png",
+          "status": "not-applicable"
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "initial": "idle",
+    "states": ["idle", "submitting", "confirmation-shown"],
+    "events": ["submit-email", "request-settled"],
+    "transitions": [
+      { "from": "idle", "event": "submit-email", "to": "submitting", "flow": "recover-account" },
+      { "from": "submitting", "event": "request-settled", "to": "confirmation-shown", "flow": "recover-account" }
+    ],
+    "invariants": [
+      {
+        "id": "no-account-enumeration",
+        "statement": "The confirmation text and response time are the same whether or not the email belongs to an account.",
+        "flows": ["recover-account"],
+        "verification": [
+          {
+            "kind": "test",
+            "command": "pnpm test -- account-recovery-enumeration",
+            "status": "passed"
+          }
+        ]
+      }
+    ]
+  }
+}

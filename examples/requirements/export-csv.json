@@ -1,0 +1,119 @@
+{
+  "format": "r8stack-requirements/v1",
+  "ticket": "PER-0002",
+  "intent": "A person can export their finished books as a CSV file from the settings page.",
+  "change": {
+    "kind": "new-critical-requirement",
+    "rationale": "Adds a data export, which exposes personal data in a new place."
+  },
+  "inspected": [
+    {
+      "path": "src/export/",
+      "finding": "A JSON export already exists and streams rows; CSV can reuse it."
+    },
+    {
+      "path": "src/settings/page.tsx",
+      "finding": "Settings already has an Export section with one button."
+    }
+  ],
+  "scope": {
+    "paths": [
+      "src/export/**",
+      "src/settings/**",
+      "test/export/**"
+    ]
+  },
+  "compatibility": [
+    "The existing JSON export keeps its format and URL."
+  ],
+  "journeys": [
+    {
+      "id": "J-EXPORT",
+      "name": "Export finished books",
+      "steps": [
+        "Open settings",
+        "Tap Export CSV",
+        "Open the downloaded file"
+      ],
+      "critical": false
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-EXPORT-CSV",
+      "statement": "The CSV lists every finished book of the signed-in person and nothing else.",
+      "source": "explicit",
+      "criticality": "must",
+      "journeys": [
+        "J-EXPORT"
+      ],
+      "targets": [
+        {
+          "platform": "web"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "S-HAPPY",
+          "kind": "normal",
+          "given": "the person finished 3 books",
+          "expected": "a CSV with a header and 3 rows"
+        },
+        {
+          "id": "S-OTHER",
+          "kind": "failure",
+          "given": "another person's session cookie is replayed",
+          "expected": "403 and no file"
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "AC-1",
+          "text": "The CSV has a header row and one row per finished book with title, author and finished date.",
+          "measure": "unit test on the CSV writer with 0, 1 and 3 books"
+        },
+        {
+          "id": "AC-2",
+          "text": "A request for another person's export returns 403.",
+          "measure": "integration test with two accounts"
+        }
+      ],
+      "owner": "Rafa Ochoa",
+      "evidence": [
+        "automated-test"
+      ],
+      "feasibility": "known"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-DATE",
+      "capability": "CAP-EXPORT-CSV",
+      "question": "Which date format should the finished date use?",
+      "why": "Spreadsheet apps read ISO dates the same way in every locale.",
+      "options": [
+        "YYYY-MM-DD",
+        "the person's locale"
+      ],
+      "recommended": "YYYY-MM-DD",
+      "status": "answered",
+      "answer": "YYYY-MM-DD",
+      "answered_by": "Rafa Ochoa",
+      "answered_at": "2026-12-10"
+    }
+  ],
+  "risk": {
+    "blast_radius": "low",
+    "behavioral_complexity": "low",
+    "potential_damage": "medium",
+    "reversibility": "reversible",
+    "evidence_gaps": [],
+    "triggers": [
+      "personal-data"
+    ]
+  },
+  "approved": {
+    "by": "Rafa Ochoa",
+    "at": "2026-12-10"
+  }
+}

@@ -1,0 +1,11 @@
+diff --git a/src/prices.ts b/src/prices.ts
+--- a/src/prices.ts
++++ b/src/prices.ts
+@@ -5,3 +5,7 @@
+   }
+   return total;
+ }
++
++export function invoiceTotal(order: Order): number {
++  return orderTotal(order) + order.shipping;
++}

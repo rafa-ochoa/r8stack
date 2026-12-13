@@ -1,0 +1,6 @@
+{"at":"2026-12-01T09:59:00.000Z","type":"run-start","total":3,"revision":"c0ffee0000000000000000000000000000000000","dirty":false}
+{"at":"2026-12-01T09:59:00.900Z","type":"check-finish","index":1,"total":3,"id":"tests","status":"passed","elapsed_ms":900}
+{"at":"2026-12-01T09:59:06.000Z","type":"run-finish","elapsed_ms":6100,"first_feedback_ms":900}
+{"at":"2026-12-01T10:00:00.000Z","type":"run-start","total":3,"revision":"c0ffee0000000000000000000000000000000000","dirty":false}
+{"at":"2026-12-01T10:00:04.200Z","type":"check-finish","index":1,"total":3,"id":"tests","status":"passed","elapsed_ms":4200}
+{"at":"2026-12-01T10:00:06.000Z","type":"run-finish","elapsed_ms":5100,"first_feedback_ms":4200}

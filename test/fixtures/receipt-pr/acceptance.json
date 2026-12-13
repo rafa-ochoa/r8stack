@@ -1,0 +1,27 @@
+{
+  "format": "r8stack-acceptance/v1",
+  "criteria": [
+    {
+      "id": "AC1",
+      "text": "Cart total equals price times quantity",
+      "checks": [
+        "tests"
+      ],
+      "proofs": [
+        "cart total multiplies price by quantity"
+      ]
+    },
+    {
+      "id": "AC2",
+      "text": "Cart works on a 390px phone without horizontal scroll",
+      "checks": [
+        "frontend"
+      ]
+    },
+    {
+      "id": "AC3",
+      "text": "Totals read clearly at a glance",
+      "manual": true
+    }
+  ]
+}

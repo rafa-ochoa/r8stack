@@ -1,0 +1,141 @@
+{
+  "format": "r8stack-maintainability-benchmark/v1",
+  "sizes": {
+    "seeded-large-file": {
+      "src/constants.ts": {
+        "before": 990,
+        "after": 1020
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "seeded-needless-abstraction",
+      "kind": "seeded",
+      "expected": [
+        "needless-abstraction"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-needless-abstraction.diff",
+      "note": "A wrapper that only forwards to orderTotal."
+    },
+    {
+      "id": "seeded-spaghetti-growth",
+      "kind": "seeded",
+      "expected": [
+        "spaghetti-growth"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-spaghetti-growth.diff",
+      "note": "Three special cases inserted into an existing loop."
+    },
+    {
+      "id": "seeded-magical-workaround",
+      "kind": "seeded",
+      "expected": [
+        "magical-workaround"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-magical-workaround.diff",
+      "note": "An empty catch swallows every push failure."
+    },
+    {
+      "id": "seeded-redundant-comment",
+      "kind": "seeded",
+      "expected": [
+        "redundant-comment"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-redundant-comment.diff",
+      "note": "The comment says exactly what the next line does."
+    },
+    {
+      "id": "seeded-unsafe-typing",
+      "kind": "seeded",
+      "expected": [
+        "unsafe-typing"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-unsafe-typing.diff",
+      "note": "A cast to any to reach a field the type does not have."
+    },
+    {
+      "id": "seeded-low-value-test",
+      "kind": "seeded",
+      "expected": [
+        "low-value-test"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-low-value-test.diff",
+      "note": "The test passes for any non-zero total, including a wrong one."
+    },
+    {
+      "id": "seeded-removed-test",
+      "kind": "seeded",
+      "expected": [
+        "low-value-test"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-removed-test.diff",
+      "note": "A test is deleted to shorten the file; nothing else covers the empty order."
+    },
+    {
+      "id": "seeded-large-file",
+      "kind": "seeded",
+      "expected": [
+        "spaghetti-growth"
+      ],
+      "diff": "examples/maintainability-review/cases/seeded-large-file.diff",
+      "note": "The change pushes a 990-line file past 1,000 lines."
+    },
+    {
+      "id": "valid-direct-call",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-direct-call.diff",
+      "note": "A function that adds behavior, not a pass-through."
+    },
+    {
+      "id": "valid-one-guard",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-one-guard.diff",
+      "note": "One guard clause in an existing function."
+    },
+    {
+      "id": "valid-new-module-branches",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-new-module-branches.diff",
+      "note": "The special cases live in their own new module, which is the remedy."
+    },
+    {
+      "id": "valid-handled-catch",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-handled-catch.diff",
+      "note": "A catch that handles one known error by class and rethrows the rest."
+    },
+    {
+      "id": "valid-why-comment",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-why-comment.diff",
+      "note": "The comment explains why, not what."
+    },
+    {
+      "id": "valid-unknown-narrowed",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-unknown-narrowed.diff",
+      "note": "unknown with narrowing; the word any appears only in a comment."
+    },
+    {
+      "id": "valid-meaningful-test",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-meaningful-test.diff",
+      "note": "A test that fails if the arithmetic is wrong."
+    },
+    {
+      "id": "valid-test-renamed",
+      "kind": "valid",
+      "expected": [],
+      "diff": "examples/maintainability-review/cases/valid-test-renamed.diff",
+      "note": "A test is renamed; the old declaration line is removed but the test stays."
+    }
+  ]
+}

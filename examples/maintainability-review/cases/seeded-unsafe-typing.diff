@@ -1,0 +1,8 @@
+diff --git a/src/config.ts b/src/config.ts
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -1,3 +1,3 @@
+ export function readPort(config: Config): number {
+-  return config.port;
++  return (config as any).server.port;
+ }

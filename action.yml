@@ -1,0 +1,38 @@
+name: r8stack verify
+description: Run the repository's allowlisted verification commands and publish a revision-bound, advisory evidence receipt in the job summary.
+inputs:
+  config:
+    description: Path to the verification allowlist.
+    default: r8stack.verify.json
+  config-source:
+    description: "base (default): read the allowlist from the pull request's base branch so a PR cannot add commands. head: use the checked-out file."
+    default: base
+  fail-on:
+    description: "never (default, advisory), failed, or incomplete."
+    default: never
+  review-config:
+    description: "Human review triggers by risk, read from the pull request's base branch when it exists there. Advisory: lists who must review which files; never approves or merges."
+    default: r8stack.review.json
+runs:
+  using: composite
+  steps:
+    - name: Check Node.js version
+      shell: bash
+      run: node -e "const [major, minor] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 18)) { console.error('r8stack needs Node.js 22.18 or later (built-in TypeScript type stripping)'); process.exit(1); }"
+    - name: Verify
+      shell: bash
+      env:
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_CONFIG_SOURCE: ${{ inputs.config-source }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_REVIEW_CONFIG: ${{ inputs.review-config }}
+        INPUT_OUTPUT_DIR: ${{ runner.temp }}/r8stack-evidence
+      run: node "$GITHUB_ACTION_PATH/src/github-action.ts"
+    - name: Upload evidence
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: r8stack-evidence
+        path: ${{ runner.temp }}/r8stack-evidence
+        if-no-files-found: ignore
+        retention-days: 14

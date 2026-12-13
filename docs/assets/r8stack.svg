@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" role="img">
+<title>r8stack</title>
+<style>svg{color:#17212e}@media(prefers-color-scheme:dark){svg{color:#eef3fa}}</style>
+<rect x="1" y="1" width="62" height="62" rx="13" fill="#111823" stroke="#F1F3F7" stroke-opacity=".55" stroke-width="2"/><path d="M14 46V26M14 36Q15 25 25 26 M40 31C28 31 28 17 40 17C52 17 52 31 40 31C26 31 26 47 40 47C54 47 54 31 40 31Z" fill="none" stroke="#F1F3F7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M91 28C88 24 76 24 76 30C76 36 92 33 92 40C92 47 80 48 75 43 M102 19V40Q102 48 110 45M97 26H110 M117 28C123 24 132 25 132 32V46M132 34C124 33 116 34 116 40C116 48 128 48 132 41 M157 29C151 22 140 26 140 36C140 46 151 50 157 43 M165 16V46M165 38L178 26M171 33L180 46" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

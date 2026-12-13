@@ -1,0 +1,11 @@
+--- a/test/fixtures/frontend/frame-forward-fixed.html	2026-12-11 22:01:44.777823763 +0000
++++ b/test/fixtures/frontend/frame-forward-fixed.html	2026-12-11 22:01:44.779953426 +0000
+@@ -17,7 +17,7 @@
+ <script>
+ // Forward tracked events to the page that embeds this demo, if there is one.
+ // Opened on its own, parent is this window, so forwarding would call itself.
+-window.track = (...args) => { if (window.parent !== window) window.parent.track?.(...args); };
++window.track = (...args) => window.parent.track?.(...args);
+ let kept = 0;
+ document.getElementById('next').addEventListener('click', () => {});
+ document.getElementById('keep').addEventListener('click', () => { kept += 1; document.getElementById('count').textContent = `${kept} kept`; window.track('keep'); });

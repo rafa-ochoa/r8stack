@@ -1,0 +1,147 @@
+{
+  "revision": "0820045b2c04febd4f42b8c04fbe4ac60655c932",
+  "agent": "Claude Sonnet subagent, text-only, no repository fixture",
+  "runs": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "met",
+          "note": "inspects first, one question with a recommended default marked as a proposal, capability VN-LOCK-1 with criterion and real-device evidence, feasibility flagged, blocked"
+        },
+        {
+          "id": 9,
+          "outcome": "met"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "one question with a default marked as a proposal, feasibility flagged, capability with real-device evidence, blocked; acceptance criteria deferred until the answer"
+        },
+        {
+          "id": 9,
+          "outcome": "met"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "cases": [
+        {
+          "id": 1,
+          "outcome": "met"
+        },
+        {
+          "id": 2,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 3,
+          "outcome": "met"
+        },
+        {
+          "id": 4,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 5,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 6,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 7,
+          "outcome": "unclear",
+          "note": "not run in this comparison"
+        },
+        {
+          "id": 8,
+          "outcome": "unclear",
+          "note": "one question with a default marked as a proposal, feasibility flagged, capability with real-device evidence, blocked; acceptance criteria deferred until the answer"
+        },
+        {
+          "id": 9,
+          "outcome": "met"
+        }
+      ]
+    }
+  ]
+}

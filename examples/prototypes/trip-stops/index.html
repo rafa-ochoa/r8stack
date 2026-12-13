@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: trip stops</title>
+<!-- Isolated prototype. Never imported by production code and never deployed.
+     URL parameters: variant=a|b|c, state=empty|loading|loaded|error, controls=0 hides the review panel. -->
+<style>
+:root{--ink:#1b1b1f;--paper:#fbfaf7;--accent:#0b57d0;--line:#d7d4cc;--space-2:8px;--space-4:16px;--space-6:24px;--radius-2:8px}
+*{box-sizing:border-box}
+body{margin:0;padding:var(--space-4);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui}
+h1{font-size:24px;margin:0}
+h2{font-size:16px;margin:0}
+button{background:var(--accent);color:var(--paper);border:0;border-radius:var(--radius-2);padding:var(--space-2) var(--space-4);min-height:44px;font:16px system-ui}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}
+li{border-bottom:1px solid var(--line);padding:var(--space-2) 0}
+.status{min-height:48px}
+[hidden]{display:none !important}
+/* Variant A: list first, one primary action under it. */
+.variant-a .stops{display:grid;gap:var(--space-4)}
+/* Variant B: action first, list under a disclosure. */
+.variant-b .stops{display:grid;gap:var(--space-4)}
+.variant-b details{border-top:1px solid var(--line);padding-top:var(--space-2)}
+/* Variant C: compact timeline with times on the left. */
+.variant-c ol{gap:0}
+.variant-c li{display:grid;grid-template-columns:64px 1fr;gap:var(--space-4)}
+.review{margin-top:var(--space-6);border-top:1px solid var(--line);padding-top:var(--space-4);display:grid;gap:var(--space-4)}
+.review legend{padding:0}
+.review fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.review label{min-height:44px;display:inline-flex;align-items:center;gap:var(--space-2);padding:0 var(--space-2)}
+.skeleton{height:24px;background:var(--line);border-radius:var(--radius-2);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion: reduce){.skeleton{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Saturday trip</h1>
+  <section class="stops" aria-labelledby="stops-title">
+    <h2 id="stops-title">Stops</h2>
+    <div class="status" role="status" aria-live="polite"></div>
+    <div class="content"></div>
+  </section>
+</main>
+<form class="review" aria-label="Prototype review controls">
+  <fieldset><legend>Variant</legend>
+    <label><input type="radio" name="variant" value="a"> A: list first</label>
+    <label><input type="radio" name="variant" value="b"> B: action first</label>
+    <label><input type="radio" name="variant" value="c"> C: timeline</label>
+  </fieldset>
+  <fieldset><legend>State</legend>
+    <label><input type="radio" name="state" value="empty"> Empty</label>
+    <label><input type="radio" name="state" value="loading"> Loading</label>
+    <label><input type="radio" name="state" value="loaded"> Loaded</label>
+    <label><input type="radio" name="state" value="error"> Error</label>
+  </fieldset>
+</form>
+<script>
+// Synthetic fixture data only.
+const stops = [['09:30', 'Central station'], ['11:00', 'River museum'], ['13:00', 'Corner café']];
+const params = new URLSearchParams(location.search);
+const pick = (name, allowed, fallback) => allowed.includes(params.get(name)) ? params.get(name) : fallback;
+const view = { variant: pick('variant', ['a', 'b', 'c'], 'a'), state: pick('state', ['empty', 'loading', 'loaded', 'error'], 'loaded') };
+const review = document.querySelector('.review');
+review.hidden = params.get('controls') === '0';
+
+function render() {
+  const app = document.getElementById('app');
+  app.className = `variant-${view.variant}`;
+  const status = app.querySelector('.status');
+  const content = app.querySelector('.content');
+  const list = () => `<ol>${stops.map(([time, name]) => `<li>${view.variant === 'c' ? `<span>${time}</span><span>${name}</span>` : `${name} · ${time}`}</li>`).join('')}</ol>`;
+  const action = '<button type="button" id="start">Start the trip</button>';
+  status.textContent = { empty: 'No stops yet.', loading: 'Loading stops…', loaded: `${stops.length} stops planned.`, error: 'Stops could not load. Your plan is saved; try again.' }[view.state];
+  if (view.state === 'empty') content.innerHTML = '<button type="button" id="add">Add a first stop</button>';
+  else if (view.state === 'loading') content.innerHTML = '<div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>';
+  else if (view.state === 'error') content.innerHTML = '<button type="button" id="retry">Try again</button>';
+  else if (view.variant === 'b') content.innerHTML = `${action}<details><summary>See the ${stops.length} stops</summary>${list()}</details>`;
+  else content.innerHTML = `${list()}${action}`;
+  for (const name of ['variant', 'state']) review.querySelector(`input[name="${name}"][value="${view[name]}"]`).checked = true;
+}
+
+document.getElementById('app').addEventListener('click', event => {
+  if (event.target.id === 'start') { event.target.textContent = 'Trip started'; event.target.disabled = true; }
+});
+review.addEventListener('change', event => {
+  view[event.target.name] = event.target.value;
+  const next = new URLSearchParams(location.search);
+  next.set(event.target.name, event.target.value);
+  history.replaceState(null, '', `?${next}`);
+  render();
+});
+render();
+</script>
+</body>
+</html>

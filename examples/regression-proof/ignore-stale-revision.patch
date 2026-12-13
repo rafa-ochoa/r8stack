@@ -1,0 +1,13 @@
+diff --git a/src/evidence.ts b/src/evidence.ts
+index 3e89ca7..6784e07 100644
+--- a/src/evidence.ts
++++ b/src/evidence.ts
+@@ -196,7 +196,7 @@ export async function assessEvidence(receipt: unknown, options: AssessOptions):
+ 
+   const reasons: string[] = [];
+   let state: EvidenceState = 'current';
+-  if (value.revision !== options.currentRevision) {
++  if (value.revision !== options.currentRevision && options.currentDirty === undefined) {
+     state = 'stale';
+     reasons.push(`receipt is for ${value.revision.slice(0, 12)}, current revision is ${options.currentRevision.slice(0, 12)}`);
+   }

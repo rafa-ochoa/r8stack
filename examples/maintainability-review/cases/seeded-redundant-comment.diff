@@ -1,0 +1,9 @@
+diff --git a/src/profile.ts b/src/profile.ts
+--- a/src/profile.ts
++++ b/src/profile.ts
+@@ -1,3 +1,5 @@
+ export function rename(user: User, name: string): void {
++  // set the user name
++  user.name = name;
+   user.updatedAt = new Date();
+ }

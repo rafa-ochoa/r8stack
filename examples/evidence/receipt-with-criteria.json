@@ -1,0 +1,62 @@
+{
+  "format": "r8stack-evidence/v1",
+  "source": "runner",
+  "producer": { "name": "r8stack-verify", "version": "0.1.0" },
+  "revision": "0123456789abcdef0123456789abcdef01234567",
+  "dirty": false,
+  "created_at": "2026-12-05T10:00:02.000Z",
+  "environment": { "platform": "linux", "arch": "x64", "node": "v22.23.5", "ci": true },
+  "checks": [
+    {
+      "id": "unit",
+      "command": ["node", "--test", "test/evidence.test.mjs"],
+      "status": "passed",
+      "exit_code": 0,
+      "signal": null,
+      "started_at": "2026-12-05T10:00:00.000Z",
+      "finished_at": "2026-12-05T10:00:01.500Z",
+      "duration_ms": 1500,
+      "artifacts": [
+        { "path": "unit.log", "sha256": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22", "bytes": 3 }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "PER-257.AC1",
+      "expected": "Evidence recorded for another revision is reported as stale and never passes.",
+      "verifiers": ["unit"],
+      "artifacts": ["unit.log"],
+      "status": "passed"
+    },
+    {
+      "id": "PER-257.AC2",
+      "expected": "The preview deployment of the approved revision answers its health check.",
+      "verifiers": ["smoke:health"],
+      "artifacts": [],
+      "status": "passed"
+    }
+  ],
+  "deployment": {
+    "approved_revision": "0123456789abcdef0123456789abcdef01234567",
+    "deployed_revision": "0123456789abcdef0123456789abcdef01234567",
+    "environment": "preview",
+    "provider": "example-host",
+    "deployment_id": "dpl_example_123",
+    "status": "succeeded",
+    "observed_at": "2026-12-05T10:05:00.000Z",
+    "smoke_checks": [
+      {
+        "id": "health",
+        "command": ["curl", "-fsS", "https://preview.example.test/health"],
+        "status": "passed",
+        "exit_code": 0,
+        "signal": null,
+        "started_at": "2026-12-05T10:04:58.000Z",
+        "finished_at": "2026-12-05T10:04:59.000Z",
+        "duration_ms": 1000,
+        "artifacts": []
+      }
+    ]
+  }
+}

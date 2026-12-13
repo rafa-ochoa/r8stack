@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "agents": ["claude*", "codex*", "*[bot]", "*-agent", "noreply@anthropic.com"],
+  "low_risk": ["docs/**", "**/*.md", "test/fixtures/**", "examples/**"],
+  "unknown_owner": "@repo-owner",
+  "triggers": [
+    {
+      "category": "auth",
+      "owner": "@repo-owner",
+      "description": "Sign-in, sessions, tokens, roles and permission checks",
+      "paths": ["**/auth/**", "**/middleware.*", "**/proxy.*", "**/*session*", "**/*permission*", "**/*role*"],
+      "content": ["\\b(authorize|isAdmin|requireUser|getSession|verifyToken)\\b"]
+    },
+    {
+      "category": "privacy",
+      "owner": "@repo-owner",
+      "description": "Personal data, analytics, logging of user data, retention and export",
+      "paths": ["**/analytics/**", "**/*tracking*", "**/privacy/**", "**/*export*"],
+      "content": ["\\b(email|phone|address|birth|ssn|ip_address)\\b"]
+    },
+    {
+      "category": "security",
+      "owner": "@repo-owner",
+      "description": "Secrets, crypto, CI permissions, dependency and supply-chain changes",
+      "paths": [".github/workflows/**", "action.yml", "**/.env*", "**/*crypto*", "package.json", "pnpm-lock.yaml", "**/Dockerfile", "r8stack.verify.json", "r8stack.review.json"],
+      "content": ["\\b(eval|exec|spawn|dangerouslySetInnerHTML|innerHTML)\\b", "(?:SECRET|TOKEN|PASSWORD|API_KEY)"]
+    },
+    {
+      "category": "migrations",
+      "owner": "@repo-owner",
+      "description": "Schema and data migrations, destructive data operations",
+      "paths": ["**/migrations/**", "**/*.sql", "**/schema.prisma", "**/drizzle/**"],
+      "content": ["\\b(DROP|TRUNCATE|ALTER TABLE|DELETE FROM)\\b"]
+    },
+    {
+      "category": "concurrency",
+      "owner": "@repo-owner",
+      "description": "Locks, queues, workers, retries and shared mutable state",
+      "paths": ["**/queue*/**", "**/workers/**", "**/*worker*", "**/*lock*"],
+      "content": ["\\b(Mutex|Semaphore|Atomics|setInterval|Promise\\.race|SELECT .* FOR UPDATE|retry)\\b"]
+    },
+    {
+      "category": "architecture",
+      "owner": "@repo-owner",
+      "description": "Module boundaries, public interfaces, build and deployment configuration",
+      "paths": ["tsconfig*.json", "**/next.config.*", "**/vercel.json", "src/index.*", "schemas/**", "bin/**"]
+    }
+  ]
+}

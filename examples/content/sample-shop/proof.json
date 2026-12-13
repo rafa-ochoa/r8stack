@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "name": "the cart total counts quantities",
+  "test": { "command": ["node", "--test", "price.test.mjs"], "fixed_paths": ["price.test.mjs"], "timeout_ms": 60000 },
+  "intended_failure": "not ok \\d+ - total",
+  "defect": { "kind": "patch", "patch": "drop-quantity.patch" },
+  "baseline_runs": 2,
+  "durability": "durable"
+}

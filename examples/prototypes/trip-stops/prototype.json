@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "feature": "trip-stops",
+  "question": "Should the stops list or the start action come first on the trip screen?",
+  "references": [
+    { "kind": "product", "note": "Current trip screen: the list sits below the map and the start action is easy to miss." },
+    { "kind": "guideline", "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities/", "note": "Show only what matters for the task right now." }
+  ],
+  "variants": [
+    { "id": "a", "summary": "List first, one primary action under it", "hypothesis": "People check the stops before starting, so the list leads." },
+    { "id": "b", "summary": "Action first, list under a disclosure", "hypothesis": "People who planned the trip already know the stops and want to start." },
+    { "id": "c", "summary": "Compact timeline with times on the left", "hypothesis": "Times matter more than names on the day of the trip." }
+  ],
+  "states": ["empty", "loading", "loaded", "error"],
+  "decision": {
+    "status": "approved",
+    "variant": "a",
+    "approved_by": "Product owner (example)",
+    "approved_at": "2026-12-06",
+    "reason": "Example decision: variant A keeps one dominant action and reads correctly at 320 px."
+  }
+}

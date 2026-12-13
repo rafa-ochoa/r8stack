@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "prototype_record": "examples/prototypes/trip-stops/prototype.json",
+  "prototype": "file:examples/prototypes/trip-stops/index.html?variant={variant}&state={state}&controls=0",
+  "implementation": "file:test/fixtures/fidelity/trip-faithful.html?state={state}",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "small-mobile",
+      "width": 320,
+      "height": 640,
+      "mobile": true
+    }
+  ],
+  "states": [
+    "empty",
+    "loading",
+    "loaded",
+    "error",
+    {
+      "id": "started",
+      "steps": [
+        {
+          "click": "@start"
+        }
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "title",
+      "prototype": "h1",
+      "implementation": ".trip-title"
+    },
+    {
+      "id": "status",
+      "prototype": "[role=status]",
+      "implementation": ".status"
+    },
+    {
+      "id": "first-stop",
+      "prototype": "li:first-child",
+      "implementation": ".stop:first-child",
+      "states": [
+        "loaded",
+        "started"
+      ]
+    },
+    {
+      "id": "start",
+      "prototype": "#start",
+      "implementation": ".start",
+      "states": [
+        "loaded",
+        "started"
+      ]
+    },
+    {
+      "id": "add",
+      "prototype": "#add",
+      "implementation": ".add",
+      "states": [
+        "empty"
+      ]
+    },
+    {
+      "id": "retry",
+      "prototype": "#retry",
+      "implementation": ".retry",
+      "states": [
+        "error"
+      ]
+    }
+  ],
+  "properties": [
+    "color",
+    "background-color",
+    "font-size",
+    "font-weight",
+    "border-top-left-radius"
+  ],
+  "compare_text": true,
+  "tolerance_px": 2
+}

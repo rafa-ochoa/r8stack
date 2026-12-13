@@ -1,0 +1,256 @@
+{
+  "format": "r8stack-requirements/v1",
+  "ticket": "PER-0001",
+  "intent": "A person can record a long audio note in an installed web app on their phone and never lose what they recorded.",
+  "change": {
+    "kind": "new-critical-requirement",
+    "rationale": "Recording is the core journey and its behaviour when the phone locks or the app goes to the background decides between a web app and a native app."
+  },
+  "inspected": [
+    {
+      "path": "package.json",
+      "finding": "Web app with a service worker and a manifest: installed as a PWA, no native shell."
+    },
+    {
+      "path": "src/recorder/",
+      "finding": "Uses getUserMedia and MediaRecorder; chunks are kept in memory until the person taps Stop."
+    },
+    {
+      "path": "docs/decisions/",
+      "finding": "No recorded decision about recording in the background or with the screen locked."
+    }
+  ],
+  "scope": {
+    "paths": [
+      "src/recorder/**",
+      "src/storage/**",
+      "test/recorder/**"
+    ]
+  },
+  "compatibility": [
+    "Notes recorded before this change keep playing; their storage format does not change.",
+    "Recording keeps working in the browsers supported today while the new behaviour ships."
+  ],
+  "journeys": [
+    {
+      "id": "J-RECORD",
+      "name": "Record a note",
+      "steps": [
+        "Open the app",
+        "Tap Record",
+        "Talk for up to 30 minutes",
+        "Tap Stop",
+        "See the note in the list"
+      ],
+      "critical": true
+    },
+    {
+      "id": "J-RECOVER",
+      "name": "Recover after an interruption",
+      "steps": [
+        "Recording is interrupted",
+        "Open the app again",
+        "See what was saved and what was not"
+      ],
+      "critical": true
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-RECORD-BACKGROUND",
+      "statement": "Recording follows the approved behaviour when the person leaves the app, switches tabs or locks the screen.",
+      "source": "implicit",
+      "criticality": "must",
+      "journeys": [
+        "J-RECORD"
+      ],
+      "targets": [
+        {
+          "platform": "ios",
+          "os": "26",
+          "device": "iPhone",
+          "browser": "Safari",
+          "install": "home-screen"
+        },
+        {
+          "platform": "android",
+          "os": "16",
+          "device": "Pixel",
+          "browser": "Chrome",
+          "install": "installed-pwa"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "S-LOCK",
+          "kind": "lifecycle",
+          "given": "recording, the person locks the screen for 2 minutes",
+          "expected": "per Q-LOCK",
+          "question": "Q-LOCK"
+        },
+        {
+          "id": "S-SWITCH",
+          "kind": "lifecycle",
+          "given": "recording, the person switches to another app for 1 minute",
+          "expected": "per Q-LOCK",
+          "question": "Q-LOCK"
+        },
+        {
+          "id": "S-CALL",
+          "kind": "failure",
+          "given": "recording, a phone call arrives",
+          "expected": "recording stops, the audio up to the call is kept, the microphone is released"
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "AC-1",
+          "text": "After the lock or switch scenario the saved audio covers the time the approved behaviour says it covers, within 2 seconds.",
+          "measure": "duration of the saved file compared with the wall-clock timeline of the proof run"
+        },
+        {
+          "id": "AC-2",
+          "text": "When recording stops for any reason, the microphone indicator turns off within 2 seconds.",
+          "measure": "real-device screen recording of the system microphone indicator"
+        }
+      ],
+      "owner": "Rafa Ochoa",
+      "evidence": [
+        "real-device-proof"
+      ],
+      "feasibility": "unknown"
+    },
+    {
+      "id": "CAP-RECORD-PERSIST",
+      "statement": "Audio recorded before an interruption is saved and offered on the next open.",
+      "source": "implicit",
+      "criticality": "must",
+      "journeys": [
+        "J-RECORD",
+        "J-RECOVER"
+      ],
+      "targets": [
+        {
+          "platform": "ios",
+          "os": "26",
+          "browser": "Safari",
+          "install": "home-screen"
+        },
+        {
+          "platform": "android",
+          "os": "16",
+          "browser": "Chrome",
+          "install": "installed-pwa"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "S-KILL",
+          "kind": "failure",
+          "given": "recording for 5 minutes, the system closes the app",
+          "expected": "on the next open the person sees a recovered note of at least 4 minutes 50 seconds"
+        },
+        {
+          "id": "S-QUOTA",
+          "kind": "failure",
+          "given": "storage is full",
+          "expected": "recording does not start and the person is told why"
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "AC-1",
+          "text": "At most 10 seconds of audio are lost when the app is closed during a recording.",
+          "measure": "saved duration compared with recording duration in the kill scenario"
+        },
+        {
+          "id": "AC-2",
+          "text": "A recovered note appears in the list on the next open, marked as recovered.",
+          "measure": "browser check against the list after a forced reload"
+        }
+      ],
+      "owner": "Rafa Ochoa",
+      "evidence": [
+        "automated-test",
+        "real-device-proof"
+      ],
+      "feasibility": "unknown"
+    },
+    {
+      "id": "CAP-WAVEFORM",
+      "statement": "A live waveform shows that sound is being captured.",
+      "source": "explicit",
+      "criticality": "optional",
+      "journeys": [
+        "J-RECORD"
+      ],
+      "targets": [
+        {
+          "platform": "web"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "S-SILENT",
+          "kind": "normal",
+          "given": "the room is silent",
+          "expected": "the waveform is flat but visible"
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "AC-1",
+          "text": "The waveform redraws at least 10 times per second while recording.",
+          "measure": "frame count in a browser check"
+        }
+      ],
+      "owner": "Rafa Ochoa",
+      "evidence": [
+        "browser-check"
+      ],
+      "feasibility": "known"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-LOCK",
+      "capability": "CAP-RECORD-BACKGROUND",
+      "question": "When the screen locks or the person leaves the app during a recording, should recording continue or stop and save?",
+      "why": "Continuing in the background may not be possible in an installed web app on every phone, so the answer can force a native app.",
+      "options": [
+        "continue",
+        "stop-and-save"
+      ],
+      "recommended": "stop-and-save",
+      "irreversible": true,
+      "status": "open"
+    },
+    {
+      "id": "Q-LIMIT",
+      "capability": "CAP-RECORD-PERSIST",
+      "question": "What is the longest recording we must support?",
+      "why": "Memory and storage limits on phones decide whether audio must be written to disk while recording.",
+      "options": [
+        "10 minutes",
+        "30 minutes",
+        "2 hours"
+      ],
+      "recommended": "30 minutes",
+      "status": "open"
+    }
+  ],
+  "risk": {
+    "blast_radius": "high",
+    "behavioral_complexity": "high",
+    "potential_damage": "high",
+    "reversibility": "costly",
+    "evidence_gaps": [
+      "no real-device proof of recording with the screen locked",
+      "no proof that audio survives the system closing the app"
+    ],
+    "triggers": [
+      "personal-data",
+      "cross-boundary"
+    ]
+  }
+}

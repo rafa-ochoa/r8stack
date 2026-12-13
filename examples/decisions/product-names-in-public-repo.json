@@ -1,0 +1,23 @@
+{
+  "format": "r8stack-decision/v1",
+  "kind": "decision",
+  "project": "r8stack",
+  "title": "Pilot products stay named in the public repository",
+  "decided_at": "2026-12-06",
+  "status": "approved",
+  "context": "The frontend checks (PER-261) were piloted on three of the owner's products. The records in docs/evaluations named them, and the question was whether a public repository should.",
+  "decision": "Mempo, Flama and Alineo stay named in the public repository. No product code, screenshots or bug details go there; those stay in private notes.",
+  "rationale": "Named products make the pilot evidence checkable and show the checks ran on real work, while keeping code and defects private protects the products.",
+  "alternatives": [
+    { "option": "Anonymize the products as Product A, B and C", "rejected_because": "The pilot loses most of its value as evidence, and the owner prefers real names." },
+    { "option": "Remove the pilot from the public records", "rejected_because": "It hides the only real-product results the frontend checks have." }
+  ],
+  "uncertainty": "Whether a future collaborator or customer of those products expects them not to appear in a public tool repository.",
+  "sources": [
+    { "kind": "doc", "ref": "docs/evaluations/frontend-quality.md" },
+    { "kind": "session", "ref": "owner-thread-2026-12-06-2" }
+  ],
+  "approval": { "by": "repository owner", "at": "2026-12-06" },
+  "themes": ["publication", "evidence"],
+  "scope": "project-specific"
+}

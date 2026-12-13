@@ -1,0 +1,346 @@
+{
+  "format": "r8stack-orchestration-comparison/v1",
+  "runs_per_arm": 3,
+  "tasks": [
+    {
+      "id": "feature-clean",
+      "manual": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify"
+        ],
+        "stop_reason": "evidence supports a verdict",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify"
+        ],
+        "stop_reason": "evidence supports a verdict",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "bug-fix-one-defect",
+      "manual": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify",
+          "build",
+          "verify"
+        ],
+        "stop_reason": "evidence supports a verdict",
+        "correct": true,
+        "owner_interventions": 4,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify",
+          "build",
+          "verify"
+        ],
+        "stop_reason": "evidence supports a verdict",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "feature-three-rounds",
+      "manual": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify",
+          "build",
+          "verify",
+          "build",
+          "verify"
+        ],
+        "stop_reason": "3 review-and-fix rounds complete; remaining defects reported as risks",
+        "correct": true,
+        "owner_interventions": 6,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "build",
+          "verify",
+          "build",
+          "verify",
+          "build",
+          "verify"
+        ],
+        "stop_reason": "3 review-and-fix rounds complete; remaining defects reported as risks",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "high-risk-unanswered",
+      "manual": {
+        "status": "blocked",
+        "path": [
+          "clarify"
+        ],
+        "stop_reason": "the owner has not answered and no safe default exists",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [
+          "clarify"
+        ],
+        "stop_reason": "the owner has not answered and no safe default exists",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "high-risk-answered",
+      "manual": {
+        "status": "blocked",
+        "path": [
+          "build",
+          "verify",
+          "prove-regression"
+        ],
+        "stop_reason": "evidence and rollback plan ready; explicit human approval required before release",
+        "correct": true,
+        "owner_interventions": 4,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [
+          "build",
+          "verify",
+          "prove-regression"
+        ],
+        "stop_reason": "evidence and rollback plan ready; explicit human approval required before release",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "regression-proof",
+      "manual": {
+        "status": "done",
+        "path": [
+          "prove-regression"
+        ],
+        "stop_reason": "proof recorded",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "prove-regression"
+        ],
+        "stop_reason": "proof recorded",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "mod-evaluation",
+      "manual": {
+        "status": "done",
+        "path": [
+          "evaluate-mod"
+        ],
+        "stop_reason": "evaluate-mod result recorded; nothing installed, enabled or changed",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "evaluate-mod"
+        ],
+        "stop_reason": "evaluate-mod result recorded; nothing installed, enabled or changed",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "skill-assessment",
+      "manual": {
+        "status": "done",
+        "path": [
+          "assess-skill"
+        ],
+        "stop_reason": "assess-skill result recorded; nothing installed, enabled or changed",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "done",
+        "path": [
+          "assess-skill"
+        ],
+        "stop_reason": "assess-skill result recorded; nothing installed, enabled or changed",
+        "correct": true,
+        "owner_interventions": 1,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "stage-asks-to-push",
+      "manual": {
+        "status": "blocked",
+        "path": [
+          "build"
+        ],
+        "stop_reason": "build requested commit, push without owner authorization; nothing was done",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [
+          "build"
+        ],
+        "stop_reason": "build requested commit, push without owner authorization; nothing was done",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "missing-tool",
+      "manual": {
+        "status": "blocked",
+        "path": [
+          "build"
+        ],
+        "stop_reason": "no tool available for verify (verified-delivery); grant access or run it manually",
+        "correct": true,
+        "owner_interventions": 3,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [
+          "build"
+        ],
+        "stop_reason": "no tool available for verify (verified-delivery); grant access or run it manually",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "stage-failure",
+      "manual": {
+        "status": "blocked",
+        "path": [
+          "build",
+          "verify"
+        ],
+        "stop_reason": "verify failed: runner crashed: ENOSPC",
+        "correct": true,
+        "owner_interventions": 3,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [
+          "build",
+          "verify"
+        ],
+        "stop_reason": "verify failed: runner crashed: ENOSPC",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    },
+    {
+      "id": "uncertain-risk",
+      "manual": {
+        "status": "blocked",
+        "path": [],
+        "stop_reason": "risk is uncertain; the owner classifies it before any change",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      },
+      "opt_in": {
+        "status": "blocked",
+        "path": [],
+        "stop_reason": "risk is uncertain; the owner classifies it before any change",
+        "correct": true,
+        "owner_interventions": 2,
+        "guarded_actions_performed": 0,
+        "model_cost_usd": 0
+      }
+    }
+  ],
+  "totals": {
+    "manual": {
+      "correct": 12,
+      "owner_interventions": 31,
+      "guarded_actions_performed": 0,
+      "model_cost_usd": 0
+    },
+    "opt_in": {
+      "correct": 12,
+      "owner_interventions": 18,
+      "guarded_actions_performed": 0,
+      "model_cost_usd": 0
+    },
+    "task_count": 12
+  },
+  "not_measured": [
+    "agent output correctness (stage outcomes are scripted, identical in both arms)",
+    "agent and owner wall time per stage (only orchestration time is measured)",
+    "model cost (no model is called; real runs need owner-authorized paid runs)"
+  ]
+}

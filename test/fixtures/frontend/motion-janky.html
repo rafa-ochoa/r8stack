@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture: costly motion</title>
+<style>
+body{margin:0;padding:16px;font:16px/1.5 system-ui}
+button{min-height:44px;padding:8px 16px}
+#banner{height:0;overflow:hidden;background:#eee;transition:height .4s linear .6s}
+#banner.open{height:160px}
+#dot{position:relative;width:16px;height:16px;border-radius:50%;background:#333;animation:pulse 1s infinite}
+@keyframes pulse{from{opacity:1}to{opacity:.3}}
+</style></head><body><main><h1>Trip</h1><button id="open">Show stops</button><div id="banner"><p>Station, museum, café.</p></div><p id="below">Plan details below the banner.</p><div id="dot"></div></main>
+<script>
+document.getElementById('open').addEventListener('click',()=>{
+  document.getElementById('banner').classList.add('open');
+  const start=performance.now();
+  const frame=()=>{const t=performance.now();while(performance.now()-t<90){}if(performance.now()-start<600)requestAnimationFrame(frame);};
+  requestAnimationFrame(frame);
+});
+</script></body></html>

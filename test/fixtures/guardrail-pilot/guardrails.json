@@ -1,0 +1,19 @@
+{
+  "baseline": "guardrail-baseline.json",
+  "boundaries": [
+    {
+      "id": "ui-imports-db",
+      "from": "src/ui/",
+      "forbid": ["src/db/"],
+      "message": "UI code reads data through src/api/, never the database client directly."
+    }
+  ],
+  "deprecated": [
+    {
+      "id": "deprecated-date-format",
+      "pattern": "\\.toLocaleDateString\\(",
+      "canonical": "formatDate() from src/lib/date",
+      "message": "Dates are formatted in one place so locale and time zone stay consistent."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Enforceable guardrails"
+  short_description: "Turn a repeated failure into a check"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#FFC084"
+  default_prompt: "Use $enforceable-guardrails to stop this failure from coming back with a narrow check at its cause."

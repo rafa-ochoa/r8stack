@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixture: purposeful motion</title>
+<style>
+body{margin:0;padding:16px;font:16px/1.5 system-ui}
+button{min-height:44px;padding:8px 16px}
+#sheet{position:fixed;left:0;right:0;bottom:0;height:200px;background:#eee;transform:translateY(100%);opacity:0;transition:transform .3s ease-out,opacity .3s ease-out}
+#sheet.open{transform:none;opacity:1}
+@media (prefers-reduced-motion: reduce){#sheet{transition:none}}
+</style></head><body><main><h1>Trip</h1><p>Three stops planned.</p><button id="open">Show stops</button></main><div id="sheet" role="dialog" aria-label="Stops"><p>Station, museum, café.</p></div>
+<script>document.getElementById('open').addEventListener('click',()=>document.getElementById('sheet').classList.add('open'));</script></body></html>

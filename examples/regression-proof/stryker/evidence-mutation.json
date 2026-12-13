@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.0",
+  "projectRoot": ".",
+  "framework": {
+    "name": "StrykerJS",
+    "version": "10.1.1"
+  },
+  "testFiles": {
+    "": {
+      "tests": [
+        {
+          "id": "0",
+          "name": "All tests"
+        }
+      ]
+    }
+  },
+  "files": {
+    "src/evidence.ts": {
+      "language": "typescript",
+      "source": "// Revision-bound evidence receipts (format r8stack-evidence/v1).\n// A receipt records what a runner observed for one exact revision. This module\n// validates its structure and decides whether it can support a verdict for the\n// revision under review. It never upgrades missing, stale or agent-reported\n// evidence to a pass.\n\nimport { createHash } from 'node:crypto';\nimport { readFile } from 'node:fs/promises';\nimport { isAbsolute, join, normalize, sep } from 'node:path';\nimport { findSecretLikeValues } from './redact.ts';\n\nexport const EVIDENCE_FORMAT = 'r8stack-evidence/v1';\n\nexport const CHECK_STATUSES = ['passed', 'failed', 'timed-out', 'error', 'skipped', 'inconclusive'] as const;\nexport const DEPLOYMENT_STATUSES = ['pending', 'succeeded', 'failed', 'skipped', 'inconclusive'] as const;\nexport const EVIDENCE_SOURCES = ['runner', 'agent-reported'] as const;\n\nexport type CheckStatus = typeof CHECK_STATUSES[number];\nexport type DeploymentStatus = typeof DEPLOYMENT_STATUSES[number];\n\nexport interface Artifact {\n  path: string;\n  sha256: string;\n  bytes: number;\n}\n\nexport interface CheckResult {\n  id: string;\n  command: string[];\n  status: CheckStatus;\n  exit_code: number | null;\n  signal?: string | null;\n  started_at: string;\n  finished_at: string;\n  duration_ms: number;\n  reason?: string;\n  artifacts: Artifact[];\n}\n\nexport interface DeploymentReceipt {\n  approved_revision: string;\n  deployed_revision: string | null;\n  environment: string;\n  provider: string;\n  deployment_id: string | null;\n  status: DeploymentStatus;\n  observed_at: string;\n  smoke_checks: CheckResult[];\n}\n\nexport interface EvidenceReceipt {\n  format: typeof EVIDENCE_FORMAT;\n  source: typeof EVIDENCE_SOURCES[number];\n  producer: { name: string; version: string };\n  revision: string;\n  dirty: boolean;\n  dirty_paths?: string[];\n  created_at: string;\n  environment: { platform: string; arch: string; node: string; ci: boolean };\n  checks: CheckResult[];\n  deployment?: DeploymentReceipt;\n}\n\nexport type EvidenceState = 'current' | 'stale' | 'missing' | 'invalid';\nexport type EvidenceVerdict = 'passed' | 'failed' | 'incomplete';\n\nexport interface Assessment {\n  state: EvidenceState;\n  verdict: EvidenceVerdict;\n  reasons: string[];\n  violations: string[];\n}\n\nexport interface AssessOptions {\n  currentRevision: string;\n  currentDirty?: boolean;\n  now?: Date;\n  maxAgeMs?: number;\n  requiredChecks?: string[];\n  artifactRoot?: string;\n}\n\nconst shaPattern = /^[0-9a-f]{40}$/;\nconst artifactHashPattern = /^[0-9a-f]{64}$/;\n\nexport function validateReceiptStructure(receipt: unknown): string[] {\n  const violations: string[] = [];\n  if (receipt === null || typeof receipt !== 'object') return ['receipt must be a JSON object'];\n  const value = receipt as Record<string, any>;\n\n  if (value.format !== EVIDENCE_FORMAT) violations.push(`format must be ${EVIDENCE_FORMAT}`);\n  if (!EVIDENCE_SOURCES.includes(value.source)) violations.push('source must be runner or agent-reported');\n  if (!isNonEmptyString(value.producer?.name) || !isNonEmptyString(value.producer?.version)) {\n    violations.push('producer.name and producer.version are required');\n  }\n  if (!isSha(value.revision)) violations.push('revision must be a 40-character lowercase Git commit SHA');\n  if (typeof value.dirty !== 'boolean') violations.push('dirty must be a boolean');\n  if (value.dirty_paths !== undefined && !isStringArray(value.dirty_paths)) violations.push('dirty_paths must be an array of strings');\n  if (!isTimestamp(value.created_at)) violations.push('created_at must be an ISO-8601 timestamp');\n  const environment = value.environment;\n  if (!isNonEmptyString(environment?.platform) || !isNonEmptyString(environment?.arch) || !isNonEmptyString(environment?.node) || typeof environment?.ci !== 'boolean') {\n    violations.push('environment must record platform, arch, node and ci');\n  }\n\n  if (!Array.isArray(value.checks)) {\n    violations.push('checks must be an array');\n  } else {\n    const ids = new Set<string>();\n    value.checks.forEach((check: unknown, index: number) => {\n      violations.push(...validateCheck(check, `checks[${index}]`));\n      const id = (check as Record<string, unknown>)?.id;\n      if (typeof id === 'string') {\n        if (ids.has(id)) violations.push(`checks[${index}].id must be unique`);\n        ids.add(id);\n      }\n    });\n  }\n\n  if (value.deployment !== undefined) violations.push(...validateDeployment(value.deployment));\n\n  const secretKinds = findSecretLikeValues(JSON.stringify(receipt));\n  if (secretKinds.length > 0) violations.push(`receipt contains secret-like values (${secretKinds.join(', ')})`);\n\n  return violations;\n}\n\nfunction validateCheck(check: unknown, prefix: string): string[] {\n  const violations: string[] = [];\n  if (check === null || typeof check !== 'object') return [`${prefix} must be an object`];\n  const value = check as Record<string, any>;\n  if (!isNonEmptyString(value.id)) violations.push(`${prefix}.id must be a non-empty string`);\n  if (!isStringArray(value.command) || value.command.length === 0) violations.push(`${prefix}.command must be a non-empty argv array`);\n  if (!CHECK_STATUSES.includes(value.status)) violations.push(`${prefix}.status must be one of ${CHECK_STATUSES.join(', ')}`);\n  if (!(value.exit_code === null || Number.isInteger(value.exit_code))) violations.push(`${prefix}.exit_code must be an integer or null`);\n  if (!isTimestamp(value.started_at) || !isTimestamp(value.finished_at)) violations.push(`${prefix} must record started_at and finished_at`);\n  if (typeof value.duration_ms !== 'number' || value.duration_ms < 0) violations.push(`${prefix}.duration_ms must be a non-negative number`);\n  if (isTimestamp(value.started_at) && isTimestamp(value.finished_at) && Date.parse(value.finished_at) < Date.parse(value.started_at)) {\n    violations.push(`${prefix}.finished_at must not precede started_at`);\n  }\n  if (value.status === 'passed' && value.exit_code !== 0) violations.push(`${prefix} passed checks must have exit_code 0`);\n  if (value.status === 'failed' && (value.exit_code === 0 || value.exit_code === null)) violations.push(`${prefix} failed checks must have a non-zero exit_code`);\n  if (['skipped', 'inconclusive', 'error', 'timed-out'].includes(value.status) && !isNonEmptyString(value.reason)) {\n    violations.push(`${prefix} ${value.status} checks must record a reason`);\n  }\n  if (!Array.isArray(value.artifacts)) {\n    violations.push(`${prefix}.artifacts must be an array`);\n  } else {\n    value.artifacts.forEach((artifact: any, index: number) => {\n      const artifactPrefix = `${prefix}.artifacts[${index}]`;\n      if (!isRelativeInsideRoot(artifact?.path)) violations.push(`${artifactPrefix}.path must be a relative path inside the artifact root`);\n      if (typeof artifact?.sha256 !== 'string' || !artifactHashPattern.test(artifact.sha256)) violations.push(`${artifactPrefix}.sha256 must be a SHA-256 hex digest`);\n      if (!Number.isInteger(artifact?.bytes) || artifact.bytes < 0) violations.push(`${artifactPrefix}.bytes must be a non-negative integer`);\n    });\n  }\n  return violations;\n}\n\nexport function validateDeployment(deployment: unknown): string[] {\n  const violations: string[] = [];\n  if (deployment === null || typeof deployment !== 'object') return ['deployment must be an object'];\n  const value = deployment as Record<string, any>;\n  if (!isSha(value.approved_revision)) violations.push('deployment.approved_revision must be a 40-character Git commit SHA');\n  if (!(value.deployed_revision === null || isSha(value.deployed_revision))) violations.push('deployment.deployed_revision must be a Git commit SHA or null');\n  if (!isNonEmptyString(value.environment) || !isNonEmptyString(value.provider)) violations.push('deployment.environment and deployment.provider are required');\n  if (!DEPLOYMENT_STATUSES.includes(value.status)) violations.push(`deployment.status must be one of ${DEPLOYMENT_STATUSES.join(', ')}`);\n  if (!isTimestamp(value.observed_at)) violations.push('deployment.observed_at must be an ISO-8601 timestamp');\n  if (value.status === 'succeeded') {\n    if (!isNonEmptyString(value.deployment_id)) violations.push('a succeeded deployment must record deployment_id');\n    if (value.deployed_revision === null) violations.push('a succeeded deployment must record deployed_revision');\n  }\n  if (isSha(value.approved_revision) && isSha(value.deployed_revision) && value.approved_revision !== value.deployed_revision) {\n    violations.push('deployment.deployed_revision does not match deployment.approved_revision');\n  }\n  if (!Array.isArray(value.smoke_checks)) {\n    violations.push('deployment.smoke_checks must be an array');\n  } else {\n    value.smoke_checks.forEach((check: unknown, index: number) => violations.push(...validateCheck(check, `deployment.smoke_checks[${index}]`)));\n  }\n  return violations;\n}\n\nexport async function assessEvidence(receipt: unknown, options: AssessOptions): Promise<Assessment> {\n  if (receipt === undefined || receipt === null) {\n    return { state: 'missing', verdict: 'incomplete', reasons: ['no evidence receipt was provided'], violations: [] };\n  }\n  if (!isSha(options.currentRevision)) throw new Error('currentRevision must be a 40-character Git commit SHA');\n\n  const violations = validateReceiptStructure(receipt);\n  if (violations.length > 0) return { state: 'invalid', verdict: 'incomplete', reasons: [], violations };\n  const value = receipt as EvidenceReceipt;\n\n  if (options.artifactRoot !== undefined) {\n    violations.push(...await verifyArtifacts(value, options.artifactRoot));\n    if (violations.length > 0) return { state: 'invalid', verdict: 'incomplete', reasons: [], violations };\n  }\n\n  const reasons: string[] = [];\n  let state: EvidenceState = 'current';\n  if (value.revision !== options.currentRevision) {\n    state = 'stale';\n    reasons.push(`receipt is for ${value.revision.slice(0, 12)}, current revision is ${options.currentRevision.slice(0, 12)}`);\n  }\n  if (options.currentDirty === true) {\n    state = 'stale';\n    reasons.push('the working tree has uncommitted changes, so no receipt can describe it');\n  }\n  if (options.maxAgeMs !== undefined) {\n    const age = (options.now ?? new Date()).getTime() - Date.parse(value.created_at);\n    if (age > options.maxAgeMs) {\n      state = 'stale';\n      reasons.push(`receipt is older than ${options.maxAgeMs} ms`);\n    }\n    if (age < -60_000) reasons.push('receipt created_at is in the future; check the producing clock');\n  }\n\n  let verdict = verdictFromChecks(value.checks, options.requiredChecks ?? [], reasons);\n  if (value.dirty) {\n    reasons.push('receipt was produced from a dirty working tree and is not bound to a revision');\n    if (verdict === 'passed') verdict = 'incomplete';\n  }\n  if (value.source !== 'runner') {\n    reasons.push('agent-reported evidence is not independently observed');\n    if (verdict === 'passed') verdict = 'incomplete';\n  }\n  if (state !== 'current' && verdict === 'passed') verdict = 'incomplete';\n\n  return { state, verdict, reasons, violations };\n}\n\nfunction verdictFromChecks(checks: CheckResult[], requiredChecks: string[], reasons: string[]): EvidenceVerdict {\n  if (checks.length === 0) {\n    reasons.push('receipt contains no checks');\n    return 'incomplete';\n  }\n  const ids = new Set(checks.map(check => check.id));\n  const missing = requiredChecks.filter(id => !ids.has(id));\n  if (missing.length > 0) reasons.push(`required checks missing: ${missing.join(', ')}`);\n\n  const failing = checks.filter(check => check.status === 'failed' || check.status === 'timed-out' || check.status === 'error');\n  if (failing.length > 0) {\n    reasons.push(`not passing: ${failing.map(check => `${check.id} (${check.status})`).join(', ')}`);\n    return 'failed';\n  }\n  const unresolved = checks.filter(check => check.status === 'skipped' || check.status === 'inconclusive');\n  if (unresolved.length > 0) reasons.push(`unresolved: ${unresolved.map(check => `${check.id} (${check.status})`).join(', ')}`);\n  return missing.length > 0 || unresolved.length > 0 ? 'incomplete' : 'passed';\n}\n\nasync function verifyArtifacts(receipt: EvidenceReceipt, artifactRoot: string): Promise<string[]> {\n  const violations: string[] = [];\n  const allChecks = [...receipt.checks, ...(receipt.deployment?.smoke_checks ?? [])];\n  for (const check of allChecks) {\n    for (const artifact of check.artifacts) {\n      try {\n        const content = await readFile(join(artifactRoot, artifact.path));\n        if (sha256(content) !== artifact.sha256) violations.push(`artifact ${artifact.path} does not match its recorded sha256`);\n        else if (content.byteLength !== artifact.bytes) violations.push(`artifact ${artifact.path} does not match its recorded size`);\n      } catch {\n        violations.push(`artifact ${artifact.path} is missing`);\n      }\n    }\n  }\n  return violations;\n}\n\nexport function sha256(content: Uint8Array | string): string {\n  return createHash('sha256').update(content).digest('hex');\n}\n\nfunction isSha(value: unknown): value is string {\n  return typeof value === 'string' && shaPattern.test(value);\n}\n\nfunction isNonEmptyString(value: unknown): value is string {\n  return typeof value === 'string' && value.trim().length > 0;\n}\n\nfunction isStringArray(value: unknown): value is string[] {\n  return Array.isArray(value) && value.every(item => typeof item === 'string');\n}\n\nfunction isTimestamp(value: unknown): boolean {\n  return typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}T/.test(value) && !Number.isNaN(Date.parse(value));\n}\n\nfunction isRelativeInsideRoot(value: unknown): boolean {\n  if (!isNonEmptyString(value) || isAbsolute(value)) return false;\n  const normalized = normalize(value);\n  return normalized !== '..' && !normalized.startsWith(`..${sep}`) && !normalized.startsWith('../');\n}\n",
+      "mutants": [
+        {
+          "id": "400",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 37,
+              "line": 207
+            },
+            "start": {
+              "column": 7,
+              "line": 207
+            }
+          }
+        },
+        {
+          "id": "401",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 37,
+              "line": 207
+            },
+            "start": {
+              "column": 7,
+              "line": 207
+            }
+          }
+        },
+        {
+          "id": "402",
+          "mutatorName": "EqualityOperator",
+          "replacement": "options.maxAgeMs === undefined",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 37,
+              "line": 207
+            },
+            "start": {
+              "column": 7,
+              "line": 207
+            }
+          }
+        },
+        {
+          "id": "403",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 4,
+              "line": 214
+            },
+            "start": {
+              "column": 39,
+              "line": 207
+            }
+          }
+        },
+        {
+          "id": "404",
+          "mutatorName": "ArithmeticOperator",
+          "replacement": "(options.now ?? new Date()).getTime() + Date.parse(value.created_at)",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 85,
+              "line": 208
+            },
+            "start": {
+              "column": 17,
+              "line": 208
+            }
+          }
+        },
+        {
+          "id": "405",
+          "mutatorName": "LogicalOperator",
+          "replacement": "options.now && new Date()",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 43,
+              "line": 208
+            },
+            "start": {
+              "column": 18,
+              "line": 208
+            }
+          }
+        },
+        {
+          "id": "406",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 209
+            },
+            "start": {
+              "column": 9,
+              "line": 209
+            }
+          }
+        },
+        {
+          "id": "407",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 209
+            },
+            "start": {
+              "column": 9,
+              "line": 209
+            }
+          }
+        },
+        {
+          "id": "408",
+          "mutatorName": "EqualityOperator",
+          "replacement": "age >= options.maxAgeMs",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 209
+            },
+            "start": {
+              "column": 9,
+              "line": 209
+            }
+          }
+        },
+        {
+          "id": "409",
+          "mutatorName": "EqualityOperator",
+          "replacement": "age <= options.maxAgeMs",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 31,
+              "line": 209
+            },
+            "start": {
+              "column": 9,
+              "line": 209
+            }
+          }
+        },
+        {
+          "id": "410",
+          "mutatorName": "BlockStatement",
+          "replacement": "{}",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 6,
+              "line": 212
+            },
+            "start": {
+              "column": 33,
+              "line": 209
+            }
+          }
+        },
+        {
+          "id": "411",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "status": "Killed",
+          "killedBy": [
+            "0"
+          ],
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 210
+            },
+            "start": {
+              "column": 15,
+              "line": 210
+            }
+          }
+        },
+        {
+          "id": "413",
+          "mutatorName": "StringLiteral",
+          "replacement": "``",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 66,
+              "line": 211
+            },
+            "start": {
+              "column": 20,
+              "line": 211
+            }
+          }
+        },
+        {
+          "id": "414",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "true",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 213
+            },
+            "start": {
+              "column": 9,
+              "line": 213
+            }
+          }
+        },
+        {
+          "id": "415",
+          "mutatorName": "ConditionalExpression",
+          "replacement": "false",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 213
+            },
+            "start": {
+              "column": 9,
+              "line": 213
+            }
+          }
+        },
+        {
+          "id": "416",
+          "mutatorName": "EqualityOperator",
+          "replacement": "age <= -60_000",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 213
+            },
+            "start": {
+              "column": 9,
+              "line": 213
+            }
+          }
+        },
+        {
+          "id": "417",
+          "mutatorName": "EqualityOperator",
+          "replacement": "age >= -60_000",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 213
+            },
+            "start": {
+              "column": 9,
+              "line": 213
+            }
+          }
+        },
+        {
+          "id": "418",
+          "mutatorName": "UnaryOperator",
+          "replacement": "+60_000",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 22,
+              "line": 213
+            },
+            "start": {
+              "column": 15,
+              "line": 213
+            }
+          }
+        },
+        {
+          "id": "420",
+          "mutatorName": "StringLiteral",
+          "replacement": "\"\"",
+          "status": "Survived",
+          "location": {
+            "end": {
+              "column": 101,
+              "line": 213
+            },
+            "start": {
+              "column": 37,
+              "line": 213
+            }
+          }
+        }
+      ]
+    }
+  }
+}

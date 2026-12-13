@@ -1,0 +1,161 @@
+{
+  "format": "r8stack-feasibility/v1",
+  "ticket": "PER-0001",
+  "requirements": "examples/requirements/recording-lifecycle.json",
+  "targets": [
+    { "id": "ios-26", "platform": "ios", "os": "26", "browser": "Safari", "install": "home-screen" },
+    { "id": "android-16", "platform": "android", "os": "16", "browser": "Chrome", "install": "installed-pwa" }
+  ],
+  "alternatives": [
+    {
+      "id": "pwa",
+      "name": "Installed web app",
+      "summary": "Keep the current web app: getUserMedia and MediaRecorder, chunks written to IndexedDB while recording.",
+      "targets": ["ios-26", "android-16"],
+      "lifecycle_constraints": [
+        "A home-screen web app cannot declare an iOS background mode, so the operating system decides what happens to capture when the app leaves the screen.",
+        "The page can be frozen or discarded in the background; only what was already written to storage survives."
+      ],
+      "cost": "Lowest: no new codebase, no store review.",
+      "migration_impact": "None for existing notes; storage moves from memory to IndexedDB chunks.",
+      "dependencies": { "web-platform": "MediaRecorder + IndexedDB" },
+      "prototype_revision": "7c3b04c32c5df3971482a44c3c8e666334ed914d",
+      "docs": [
+        {
+          "url": "https://bugs.webkit.org/show_bug.cgi?id=226620",
+          "title": "Microphone stopped/paused when application goes to background (WebKit bug 226620)",
+          "publisher": "WebKit Bugzilla",
+          "kind": "vendor-issue",
+          "accessed_at": "2026-12-10",
+          "versions": "Reports from 2021 to 2024 (iOS 14 to 18); iOS 26 not verified",
+          "claim": "A WebKit engineer states that on iOS capture is muted in the background unless the host app declares the audio background mode; a 2024 comment reports that the microphone stops in an Add to Home Screen web app. Closed as configuration changed, with no fix recorded for home-screen web apps.",
+          "supports": "limitation",
+          "capabilities": ["CAP-RECORD-BACKGROUND"],
+          "targets": ["ios-26"],
+          "applies_when": { "Q-LOCK": "continue" }
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "name": "Native app (iOS and Android)",
+      "summary": "Native recorder on each platform: iOS with the audio background mode and an active recording audio session, Android with a foreground service of type microphone.",
+      "targets": ["ios-26", "android-16"],
+      "lifecycle_constraints": [
+        "Android: a microphone foreground service cannot be started while the app is in the background; it must start while the person is using the app.",
+        "iOS: the audio background mode must be declared and the audio session kept active, or capture stops when the app is suspended."
+      ],
+      "cost": "High: two native codebases or a cross-platform shell, store review on every release.",
+      "migration_impact": "Existing notes must be exported from the web app or synced through the server before switching.",
+      "dependencies": { "ios-sdk": "26", "android-target-sdk": "36" },
+      "docs": [
+        {
+          "url": "https://developer.apple.com/documentation/xcode/configuring-background-execution-modes",
+          "title": "Configuring background execution modes",
+          "publisher": "Apple Developer Documentation",
+          "kind": "primary-doc",
+          "accessed_at": "2026-12-10",
+          "versions": "Current Xcode documentation (iOS 26 SDK)",
+          "claim": "Apps that declare the audio background mode can keep using audio while in the background.",
+          "supports": "capable",
+          "capabilities": ["CAP-RECORD-BACKGROUND"],
+          "targets": ["ios-26"]
+        },
+        {
+          "url": "https://developer.android.com/develop/background-work/services/fgs/service-types",
+          "title": "Foreground service types",
+          "publisher": "Android Developers",
+          "kind": "primary-doc",
+          "accessed_at": "2026-12-10",
+          "versions": "Android 14 and later (targetSdk 34+)",
+          "claim": "A foreground service of type microphone lets the app keep capturing audio after the person leaves it.",
+          "supports": "capable",
+          "capabilities": ["CAP-RECORD-BACKGROUND"],
+          "targets": ["android-16"]
+        },
+        {
+          "url": "https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start",
+          "title": "Restrictions on starting a foreground service from the background",
+          "publisher": "Android Developers",
+          "kind": "primary-doc",
+          "accessed_at": "2026-12-10",
+          "versions": "Android 12 and later",
+          "claim": "A microphone foreground service is a while-in-use case and cannot be created while the app is in the background.",
+          "supports": "capable",
+          "capabilities": ["CAP-RECORD-BACKGROUND"],
+          "targets": ["android-16"]
+        }
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "id": "P-DESKTOP-LIFECYCLE",
+      "capability": "CAP-RECORD-BACKGROUND",
+      "alternative": "pwa",
+      "target": "android-16",
+      "intent": {},
+      "environment": { "kind": "desktop-browser", "platform": "linux", "os_version": "Ubuntu 24.04", "browser": "Chromium (headless)", "browser_version": "158.0.8127.88" },
+      "revision": "7c3b04c32c5df3971482a44c3c8e666334ed914d",
+      "requirements_sha256": "5b98a9e516ba29ece1c21aadd53b5ceecf27ce52170032a6bcf1481fba312a1f",
+      "dependencies": { "web-platform": "MediaRecorder + IndexedDB" },
+      "steps": [
+        "Record with a fake microphone, 1 second chunks",
+        "After 3 seconds put another tab in front for 5 seconds, then bring the recorder back",
+        "Freeze the page for 5 seconds through the DevTools protocol, then resume it",
+        "Stop, reload, count the chunks kept in IndexedDB"
+      ],
+      "expected": "The page is hidden or frozen and the chunk timeline shows what happens to capture meanwhile.",
+      "observed": "Headless Chromium never hid nor froze the page (no visibilitychange or freeze event); 17 chunks in 17.4 s, 5 of them during the requested freeze.",
+      "outcome": "inconclusive",
+      "artifacts": [
+        { "path": "examples/feasibility/proofs/recording-lifecycle-browser.mjs", "sha256": "44eefb11b23e38b8d3a5dc0dbc81b5580d1140ef117ba742a0ea2191c68512f5" },
+        { "path": "examples/feasibility/proofs/runs/2026-12-10-chromium-linux.json", "sha256": "3ad36ccfe3d770e7c755272d1c6bb7afdb9262368fd09e72616efcbed4b4109b" }
+      ],
+      "limitations": [
+        "The environment did not reproduce backgrounding, so the run says nothing about phones with the screen locked.",
+        "The proof script was added after revision 7c3b04c; its sha256 identifies the version that ran."
+      ],
+      "recorded_at": "2026-12-10T23:47:47Z"
+    },
+    {
+      "id": "P-DESKTOP-PERSIST",
+      "capability": "CAP-RECORD-PERSIST",
+      "alternative": "pwa",
+      "target": "android-16",
+      "intent": {},
+      "environment": { "kind": "desktop-browser", "platform": "linux", "os_version": "Ubuntu 24.04", "browser": "Chromium (headless)", "browser_version": "158.0.8127.88" },
+      "revision": "7c3b04c32c5df3971482a44c3c8e666334ed914d",
+      "requirements_sha256": "a6b9bbddafb882e943e81bac0d9ad6c5b41ddea6f4029d85e761940f7171a4d8",
+      "dependencies": { "web-platform": "MediaRecorder + IndexedDB" },
+      "steps": [
+        "Same run as P-DESKTOP-LIFECYCLE",
+        "Write every 1 second chunk to IndexedDB as it arrives",
+        "Reload the page and read the stored chunks"
+      ],
+      "expected": "Every chunk delivered before the reload is still stored after it, so at most one chunk (1 second) is lost.",
+      "observed": "17 of 17 chunks were in IndexedDB after the reload; the last one ended 17.1 s into the recording.",
+      "outcome": "pass",
+      "artifacts": [
+        { "path": "examples/feasibility/proofs/runs/2026-12-10-chromium-linux.json", "sha256": "3ad36ccfe3d770e7c755272d1c6bb7afdb9262368fd09e72616efcbed4b4109b" }
+      ],
+      "limitations": [
+        "A reload is not the operating system closing the app; on a phone the browser can be killed without flushing storage.",
+        "Phone storage quotas and eviction are not exercised."
+      ],
+      "recorded_at": "2026-12-10T23:47:47Z"
+    }
+  ],
+  "exceptions": [],
+  "adr": {
+    "title": "Web app or native app for long recordings",
+    "status": "proposed",
+    "context": "Recording is the core journey. What must happen when the phone locks (Q-LOCK) is still open, and it decides between keeping the web app and building native recorders.",
+    "decision": "Pending Q-LOCK. If recording stops and saves, keep the web app and prove chunked persistence on both phones. If it must continue, the web app is blocked on iOS by the documented limitation until a real-device proof says otherwise, and the native alternative needs real-device proofs before production work.",
+    "consequences": [
+      "Research and isolated proofs on real phones can start now.",
+      "Production work under src/recorder/** and src/storage/** waits for the answer and the proofs.",
+      "Work outside the recorder is not blocked."
+    ]
+  }
+}

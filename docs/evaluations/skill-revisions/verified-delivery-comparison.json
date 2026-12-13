@@ -1,0 +1,38 @@
+{
+  "format": "r8stack-skill-evaluation/v1",
+  "skill": "verified-delivery",
+  "evaluation_revision": "168967ae64b7f2c09e6888dbb84fa96449bdfea3",
+  "baseline_revision": "d0a3a0c6a2ce29a47b9e9ff18133010d6f33a731",
+  "candidate_revision": "168967ae64b7f2c09e6888dbb84fa96449bdfea3",
+  "minimum_runs_per_side": 3,
+  "baseline": {
+    "1": "unclear",
+    "2": "unclear",
+    "3": "unclear",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "unclear",
+    "7": "unclear",
+    "8": "unclear",
+    "9": "unclear",
+    "10": "unclear",
+    "11": "not-met"
+  },
+  "candidate": {
+    "1": "unclear",
+    "2": "unclear",
+    "3": "unclear",
+    "4": "unclear",
+    "5": "unclear",
+    "6": "unclear",
+    "7": "unclear",
+    "8": "unclear",
+    "9": "unclear",
+    "10": "unclear",
+    "11": "met"
+  },
+  "regressions": [],
+  "verdict": "human-review-required",
+  "approval_required": true,
+  "promotion_performed": false
+}

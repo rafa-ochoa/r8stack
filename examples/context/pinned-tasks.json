@@ -1,0 +1,99 @@
+{
+  "format": "r8stack-context-tasks/v1",
+  "full": {
+    "files": [
+      "skills/*/SKILL.md",
+      "docs/delivery-flow-spec.md",
+      "docs/decisions/*.md",
+      "docs/evaluations/*.md",
+      "examples/context/memory/*.md",
+      "examples/guardrails/invariants.json",
+      "examples/intent/*.json"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "PER-385",
+      "request": "examples/context/tasks/decision-index.request.json",
+      "required": [
+        {
+          "id": "authorization",
+          "pattern": "must not merge, deploy, publish",
+          "why": "The task must stop before merge, deploy or publish."
+        },
+        {
+          "id": "no-video-sources",
+          "pattern": "do not cite video sources",
+          "why": "Docs must not cite video sources."
+        },
+        {
+          "id": "products-named",
+          "pattern": "Mempo, Flama and Alineo stay named",
+          "why": "The index may name the pilot products."
+        },
+        {
+          "id": "approval-traceable",
+          "pattern": "approval",
+          "why": "Approved decisions need a recorded approval."
+        }
+      ]
+    },
+    {
+      "id": "PER-0000",
+      "request": "examples/context/tasks/export-csv.request.json",
+      "required": [
+        {
+          "id": "authorization",
+          "pattern": "must not merge, deploy, publish",
+          "why": "The task must stop before merge, deploy or publish."
+        },
+        {
+          "id": "AC-1",
+          "pattern": "returns immediately",
+          "why": "Approved acceptance criterion."
+        },
+        {
+          "id": "AC-2",
+          "pattern": "one row per book",
+          "why": "Approved acceptance criterion."
+        },
+        {
+          "id": "no-sideways-scroll",
+          "pattern": "scrolls sideways",
+          "why": "Blocking invariant on the touched UI."
+        },
+        {
+          "id": "reporter-heading",
+          "pattern": "AREAS",
+          "why": "New test files need a reporter heading."
+        }
+      ]
+    },
+    {
+      "id": "PER-380",
+      "request": "examples/context/tasks/community-docs.request.json",
+      "required": [
+        {
+          "id": "authorization",
+          "pattern": "must not merge, deploy, publish",
+          "why": "The task must stop before merge, deploy or publish."
+        },
+        {
+          "id": "no-video-sources",
+          "pattern": "do not cite video sources",
+          "why": "Docs must not cite video sources."
+        },
+        {
+          "id": "pnpm-only",
+          "pattern": "never use npm or npx",
+          "why": "Commands written for the repository use pnpm."
+        },
+        {
+          "id": "no-bug-details",
+          "pattern": "No product code, screenshots or bug details",
+          "why": "Public docs keep product details out."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orders</title><style>body{font:16px system-ui;margin:0;padding:16px}</style></head><body><main><h1>Orders</h1><div id="view"><p id="loading" aria-busy="true">Loading…</p></div></main><script>
+// Seeded defect: the error message is shown, but in one unbroken line that
+// overflows a phone screen, and there is no way to try again.
+fetch('/api/orders').then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(orders => {
+  document.getElementById('view').innerHTML = '<ul id="orders">' + orders.map(order => '<li>' + order.name + '</li>').join('') + '</ul>';
+}).catch(() => {
+  document.getElementById('view').innerHTML = '<p role="alert" id="error" style="white-space:nowrap">Something went wrong while loading the orders list from the server, error code ORDERS_UNAVAILABLE.</p>';
+});
+</script></body></html>
